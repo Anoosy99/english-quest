@@ -231,6 +231,7 @@ const Game = {
     this.cam.x = Math.max(0, Math.min(MW * T - this.vw, state.x - this.vw / 2)); this.cam.y = Math.max(0, Math.min(MH * T - this.vh, state.y - this.vh / 2));
     $('screen-create').hidden = true; $('screen-title').hidden = true; $('hud').hidden = false; this.mode = 'play'; this.pause = false;
     if (path) Life.init(path);
+    if (this.touch) $('pad').hidden = false;
     SFX.init(); SFX.music(); if (this.player.inCar) SFX.engineStart(); this.updateHUD(); this.save();
     if (!state.introSeen) {
       state.introSeen = true;
@@ -311,7 +312,16 @@ const Game = {
     requestAnimationFrame(t2 => this.frame(t2));
   },
 
+  lockScreen() {
+    const stop = e => e.preventDefault();
+    ['gesturestart', 'gesturechange', 'gestureend'].forEach(n => document.addEventListener(n, stop, { passive: false })); // iOS pinch
+    document.addEventListener('touchmove', e => { if (e.touches.length > 1 || !e.target.closest('.panel,#ph-screen,.hint,textarea')) e.preventDefault(); }, { passive: false });
+    addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false }); // ctrl + wheel / trackpad pinch
+    addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0'].includes(e.key)) e.preventDefault(); });
+    document.addEventListener('contextmenu', e => { if (!e.target.closest('input,textarea')) e.preventDefault(); });
+  },
   init() {
+    this.lockScreen();
     applyLang(); World.build(); Traffic.init(); this.resize(); addEventListener('resize', () => this.resize());
     const map = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
     addEventListener('keydown', e => {
@@ -326,7 +336,7 @@ const Game = {
     addEventListener('keyup', e => { if (map[e.code]) this.keys[map[e.code]] = false; });
     addEventListener('blur', () => { this.keys = {}; });
     // touch pad
-    if (matchMedia('(pointer:coarse)').matches) $('pad').hidden = false;
+    this.touch = matchMedia('(pointer:coarse)').matches;
     document.querySelectorAll('#pad [data-k]').forEach(b => {
       const k = b.dataset.k;
       const down = e => { e.preventDefault(); SFX.init(); if (k === 'act') this.action(); else this.keys[k] = true; };

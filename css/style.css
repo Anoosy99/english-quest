@@ -236,3 +236,9 @@ textarea{width:100%;min-height:110px;resize:vertical;font-size:18px;line-height:
 .ph-help{font:inherit;font-size:12px;background:var(--gold);color:var(--ink);border:0;border-radius:10px;padding:2px 8px;cursor:pointer}
 mark{background:#ffe066;color:#1b1430;padding:0 2px}
 .pulse{animation:pulse 0.8s infinite;background:var(--gold)}
+/* ---------- lock the screen: no zoom, no bounce, no long-press menus ---------- */
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;position:fixed;inset:0}
+#app,#game,#pad,.dpad button,.abtn{touch-action:none;-webkit-touch-callout:none}
+.panel,#ph-screen,.hint,textarea{touch-action:pan-y;overscroll-behavior:contain}
+img,canvas{-webkit-user-drag:none;user-select:none}
+input,textarea,select{font-size:max(16px,1em)}
