@@ -3,6 +3,7 @@ const SKINS = ['#f3cfa6', '#dcaa7c', '#b37b4f', '#7a4e31'];
 const OUTFITS = ['#f4f1ea', '#3b6fd8', '#d84a3b', '#2f2f38', '#3fae6a', '#7b4fc8'];
 const HEADC = ['#d23a3a', '#f4f1ea', '#2f2f38', '#3b6fd8', '#7b4fc8', '#2a9d8f'];
 const HEADS = ['shemagh', 'ghutra', 'cap', 'hijab', 'hair'];
+const HAIRC = ['#1b1430', '#3a2418', '#5a3418', '#8a5a2b', '#c98a3a', '#7a2f2f'];
 
 function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function shade(hex, a) {
@@ -49,7 +50,13 @@ function drawChar(c, x, y, L, dir, frame) {
   if (dir === 3) { P(8, 3, 1, 2, ink); P(9, 5, 1, 1, '#e79a8a'); }
   // headwear
   const head = L.head || 'hair';
-  if (head === 'hair') {
+  if (head === 'hair' && fem) { // long hair with bangs
+    const hl = shade(hc, 0.25);
+    if (dir === 1) { P(1, 0, 10, 10, hc); P(2, 10, 8, 1, hc); P(3, 1, 3, 1, hl); }
+    else if (dir === 0) { P(2, 0, 8, 2, hc); P(2, 2, 3, 1, hc); P(7, 2, 3, 1, hc); P(1, 1, 2, 10, hc); P(9, 1, 2, 10, hc); P(3, 0, 3, 1, hl); P(3, 3, 1, 1, ink); P(8, 3, 1, 1, ink); }
+    else if (dir === 2) { P(2, 0, 9, 2, hc); P(2, 2, 2, 1, hc); P(7, 1, 4, 10, hc); P(8, 11, 2, 1, hc); P(4, 0, 3, 1, hl); P(2, 3, 1, 1, ink); }
+    else { P(1, 0, 9, 2, hc); P(8, 2, 2, 1, hc); P(1, 1, 4, 10, hc); P(2, 11, 2, 1, hc); P(5, 0, 3, 1, hl); P(9, 3, 1, 1, ink); }
+  } else if (head === 'hair') {
     if (dir === 1) P(2, 0, 8, 6, hc); else { P(2, 0, 8, 2, hc); P(2, 2, 1, 2, hc); P(9, 2, 1, 2, hc); if (dir === 2) P(7, 2, 3, 2, hc); if (dir === 3) P(2, 2, 3, 2, hc); }
   } else if (head === 'cap') {
     P(2, 0, 8, 2, hc); P(2, 2, 1, 1, '#3a2a20'); P(9, 2, 1, 1, '#3a2a20');

@@ -198,17 +198,18 @@ const Game = {
       list.forEach((v, i) => {
         const b = document.createElement('button'); b.className = isColor ? 'sw' : 'chip';
         if (isColor) b.style.background = v; else b.textContent = t('h_' + v);
-        const val = key === 'skin' ? i : v; b.onclick = () => { draft.look[key] = val; SFX.blip(); sync(); };
+        const val = key === 'skin' ? i : v; b.onclick = () => { draft.look[key] = val; SFX.blip(); if (key === 'head') colorsFor(); sync(); };
         b.dataset.v = val; el.appendChild(b);
       });
     };
     const sync = () => { $('sw-gender').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === draft.gender)); ['sw-skin', 'sw-outfit', 'sw-head', 'sw-headc'].forEach((id, j) => { const key = ['skin', 'outfit', 'head', 'headColor'][j]; $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', String(draft.look[key]) === b.dataset.v)); }); };
     const headsFor = g => g === 'f' ? ['hijab', 'hair'] : ['shemagh', 'ghutra', 'cap', 'hair'];
+    const colorsFor = () => { const list = draft.look.head === 'hair' ? HAIRC : HEADC; if (!list.includes(draft.look.headColor)) draft.look.headColor = list[2]; sw('sw-headc', list, 'headColor', true); };
     const gbox = $('sw-gender'); gbox.innerHTML = '';
     ['m', 'f'].forEach(g => { const b = document.createElement('button'); b.className = 'chip'; b.dataset.v = g; b.textContent = t(g === 'm' ? 'male' : 'female');
       b.onclick = () => { if (draft.gender === g) return; draft.gender = g; draft.look.gender = g; SFX.blip();
         Object.assign(draft.look, g === 'f' ? { head: 'hijab', headColor: HEADC[2], outfit: OUTFITS[3] } : { head: 'shemagh', headColor: HEADC[0], outfit: OUTFITS[0] });
-        sw('sw-head', headsFor(g), 'head', false); applyLang(); sync(); };
+        sw('sw-head', headsFor(g), 'head', false); colorsFor(); applyLang(); sync(); };
       gbox.appendChild(b); });
     sw('sw-skin', SKINS, 'skin', true); sw('sw-outfit', OUTFITS, 'outfit', true); sw('sw-head', headsFor(draft.gender), 'head', false); sw('sw-headc', HEADC, 'headColor', true); sync();
     const carBox_ = $('sw-car'); carBox_.innerHTML = '';
