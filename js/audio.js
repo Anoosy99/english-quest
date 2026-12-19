@@ -38,6 +38,16 @@ const SFX = (() => {
         i++;
       }, st * 1000);
     },
+    horn() { tone(392, 0.22, 'square', 0.07); tone(494, 0.22, 'square', 0.06); },
+    bump() { tone(90, 0.1, 'triangle', 0.12); },
+    engineStart() {
+      if (!ac || this._eng) return;
+      const o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
+      o.type = 'sawtooth'; o.frequency.value = 45; f.type = 'lowpass'; f.frequency.value = 260; g.gain.value = 0;
+      o.connect(f); f.connect(g); g.connect(master); o.start(); this._eng = { o, g };
+    },
+    engineSet(r) { if (!this._eng) return; const t0 = ac.currentTime; this._eng.o.frequency.setTargetAtTime(42 + r * 70, t0, 0.1); this._eng.g.gain.setTargetAtTime(0.03 + r * 0.06, t0, 0.1); },
+    engineStop() { if (!this._eng) return; const e = this._eng; this._eng = null; e.g.gain.setTargetAtTime(0, ac.currentTime, 0.08); setTimeout(() => { try { e.o.stop(); } catch (x) { } }, 400); },
     toggle() { on = !on; localStorage.setItem('eq_sound', on ? 'on' : 'off'); if (master) master.gain.value = on ? 0.45 : 0; return on; },
     get on() { return on; },
   };

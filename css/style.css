@@ -177,3 +177,4 @@ textarea{width:100%;min-height:110px;resize:vertical;font-size:18px;line-height:
 .mic-ico{display:inline-block;width:16px;height:26px;background:#fff;border-radius:8px;position:relative;box-shadow:0 0 0 2px var(--line)}
 .mic-ico::after{content:'';position:absolute;left:-6px;right:-6px;top:12px;height:14px;border:3px solid #fff;border-top:0;border-radius:0 0 14px 14px}
 .mic-ico::before{content:'';position:absolute;left:6px;top:28px;width:4px;height:6px;background:#fff}
+#btn-skip{position:absolute;top:12px;inset-inline-end:12px;z-index:30}

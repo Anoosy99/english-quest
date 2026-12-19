@@ -104,6 +104,10 @@ function drawSand(c, x, y, r) {
   c.fillStyle = PAL.sand; c.fillRect(x, y, 16, 16);
   for (let i = 0; i < 6; i++) { c.fillStyle = r() < 0.5 ? PAL.sandD : PAL.sandL; c.fillRect(x + (r() * 15 | 0), y + (r() * 15 | 0), 1, 1); }
 }
+function drawRoad(c, x, y, r) {
+  c.fillStyle = '#4a4452'; c.fillRect(x, y, 16, 16);
+  for (let i = 0; i < 5; i++) { c.fillStyle = r() < 0.5 ? '#3f3a47' : '#56505e'; c.fillRect(x + (r() * 15 | 0), y + (r() * 15 | 0), 1, 1); }
+}
 function drawWater(c, x, y, r) {
   c.fillStyle = PAL.water; c.fillRect(x, y, 16, 16);
   c.fillStyle = PAL.waterD; c.fillRect(x + (r() * 10 | 0), y + (r() * 14 | 0), 4, 1);
@@ -167,7 +171,7 @@ function drawBuilding(c, b, r) {
     najdiWindow(c, x + 10, y + 50); najdiWindow(c, x + w - 20, y + 50);
     // sign board
     c.fillStyle = PAL.woodD; c.fillRect(x + w / 2 - 30, y + 18, 60, 16); c.fillStyle = '#2f3b2f'; c.fillRect(x + w / 2 - 28, y + 20, 56, 12);
-    c.fillStyle = '#ffd27a'; c.font = '10px "Pixelify Sans"'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#ffd27a'; c.font = '10px "Pixelify Sans", "Readex Pro"'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText('CAFÉ  قهوة', x + w / 2, y + 26.5);
     // striped awning
     for (let i = 0; i < w; i += 8) { c.fillStyle = (i / 8) % 2 ? '#f4f1ea' : '#2a9d8f'; c.fillRect(x + i, y + 38, 8, 8); c.fillRect(x + i + 1, y + 46, 6, 2); }

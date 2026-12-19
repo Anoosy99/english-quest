@@ -9,16 +9,22 @@ const ACH = [
   { id: 'writer', en: 'Clear writer', ar: 'كاتب واضح', d: 'Writing score 70+' },
   { id: 'first_order', en: 'The First Order', ar: 'الطلب الأول', d: 'Finish mission 1' },
   { id: 'gatekeeper', en: 'Ready for Town', ar: 'جاهز للمدينة', d: 'All 4 skills at 60+' },
+  { id: 'driver', en: 'Road trip', ar: 'مشوار', d: 'Drive your car' },
 ];
 const Game = {
   state: null, pause: true, keys: {}, player: null, cam: { x: 0, y: 0 }, scale: 3, vw: 320, vh: 180, mode: 'title', lastStep: 0, walked: 0,
   fresh() {
-    return { v: 1, name: 'Player', look: { skin: 1, outfit: OUTFITS[0], head: 'shemagh', headColor: HEADC[0] }, x: 15 * T + 8, y: 16 * T + 10, dir: 0,
+    return { v: 1, name: 'Player', look: { skin: 1, outfit: OUTFITS[0], head: 'shemagh', headColor: HEADC[0] }, x: 13 * T + 8, y: 15 * T + 12, dir: 0,
+      car: { x: 15 * T + 2, y: 15 * T + 2, dir: 0, col: CAR_COLORS[0] }, inCar: false,
       xp: 0, dates: 0, skills: { listen: 0, read: 0, speak: 0, write: 0 }, questStep: 0, missions: {}, m1: null, ach: {}, signsRead: {},
       mistakes: {}, vocab: {}, history: [], arHelp: true, created: Date.now() };
   },
-  load() { try { const s = JSON.parse(localStorage.getItem('eq_save')); if (s && s.v === 1) return s; } catch (e) { } return null; },
-  save() { if (!this.state) return; this.state.x = this.player.x; this.state.y = this.player.y; this.state.dir = this.player.dir; localStorage.setItem('eq_save', JSON.stringify(this.state)); },
+  load() { try { const s = JSON.parse(localStorage.getItem('eq_save')); if (s && s.v === 1) { if (!s.car) s.car = this.fresh().car; return s; } } catch (e) { } return null; },
+  save() {
+    if (!this.state || !this.player) return; const p = this.player, S = this.state;
+    S.x = p.x; S.y = p.y; S.dir = p.dir; S.inCar = !!p.inCar; if (p.inCar) { S.car.x = p.x; S.car.y = p.y; S.car.dir = p.dir; }
+    localStorage.setItem('eq_save', JSON.stringify(S));
+  },
 
   // ---------- progress ----------
   addXP(n) { this.state.xp += n; this.toast(`+${n} XP`); },
@@ -50,7 +56,8 @@ const Game = {
   nextLine() {
     const L = this.dq.shift();
     if (!L) { $('dialog').hidden = true; Voice.stop(); this.pause = !!(document.querySelector('#mission:not([hidden]),#dash:not([hidden])')); const cb = this.dcb; this.dcb = null; cb && cb(); return; }
-    this.cur = L; $('dlg-who').textContent = L.who; $('dlg-ar').textContent = this.state.arHelp ? (L.ar || '') : '';
+    this.cur = L; $('dlg-who').textContent = L.who; $('dlg-ar').textContent = (!this.state || this.state.arHelp) ? (L.ar || '') : '';
+    if (L.voice) Voice.say(L.en.replace(/^New message from \w+: /, ''), { kind: L.voice, rate: 0.92, pitch: L.voice === 'm' ? 0.85 : 1.05 });
     const en = $('dlg-en'); en.textContent = ''; let i = 0; clearInterval(this.typing);
     this.typing = setInterval(() => { en.textContent = L.en.slice(0, ++i); if (i % 2) SFX.blip(); if (i >= L.en.length) { clearInterval(this.typing); this.typing = null; } }, 22);
   },
@@ -61,7 +68,9 @@ const Game = {
 
   // ---------- interactions ----------
   interact() {
-    const p = this.player, dv = [[0, 1], [0, -1], [-1, 0], [1, 0]][p.dir];
+    const p = this.player, S = this.state;
+    if (p.inCar) return this.exitCar();
+    const dv = [[0, 1], [0, -1], [-1, 0], [1, 0]][p.dir];
     const fx = p.x + dv[0] * 12, fy = p.y - 3 + dv[1] * 12;
     const npc = World.npcNear(fx, fy, 18) || World.npcNear(p.x, p.y - 3, 16);
     if (npc) { npc.dir = [1, 0, 3, 2][p.dir]; return this.talk(npc); }
@@ -70,6 +79,7 @@ const Game = {
       this.state.signsRead[sign.id] = 1; this.achieve('reader', Object.keys(this.state.signsRead).length >= 4);
       return this.dialog([{ who: 'Sign', en: sign.en, ar: sign.ar }]);
     }
+    if (Math.hypot(S.car.x - p.x, S.car.y - p.y) < 22) return this.enterCar();
     const b = World.buildingAt(fx, fy);
     if (b) {
       if (b.id === 'cafe') return this.talk(World.npcs.find(n => n.id === 'abusaad'));
@@ -79,6 +89,29 @@ const Game = {
       if (b.id === 'well') return this.dialog([{ who: 'Well', en: 'An old well. The water is very cold.', ar: 'بير قديم. مويته باردة مرة.' }]);
       if (b.type === 'stall') return this.talk(World.npcs.find(n => n.id === 'umkhalid'));
     }
+  },
+  enterCar() {
+    const p = this.player, c = this.state.car;
+    p.inCar = true; p.x = c.x; p.y = c.y; p.dir = c.dir; p.sp = 0;
+    SFX.engineStart(); SFX.open(); this.achieve('driver', true);
+    if (!this.state.droveOnce) { this.state.droveOnce = true; this.toast(LANG === 'ar' ? 'تسوق! اضغط Space عشان تنزل' : 'You\'re driving! Space to get out'); }
+    this.updateHUD();
+  },
+  exitCar() {
+    const p = this.player, c = this.state.car;
+    const spots = p.dir >= 2 ? [[0, 12], [0, -14], [-18, 0], [18, 0]] : [[-14, 0], [14, 0], [0, 12], [0, -16]];
+    const s = spots.find(([dx, dy]) => this.walkFree(p.x + dx, p.y + dy, true));
+    if (!s) { SFX.bad(); return; }
+    c.x = p.x; c.y = p.y; c.dir = p.dir; p.inCar = false; p.sp = 0; p.x += s[0]; p.y += s[1];
+    SFX.engineStop(); SFX.blip(); this.save(); this.updateHUD();
+  },
+  walkFree(x, y, ignoreCar) {
+    if (World.solidAt(x - 4, y - 3) || World.solidAt(x + 4, y - 3) || World.solidAt(x - 4, y) || World.solidAt(x + 4, y)) return false;
+    if (World.npcs.some(n => Math.abs(n.x - x) < 9 && Math.abs(n.y - y) < 6)) return false;
+    const me = { l: x - 4, r: x + 4, t: y - 4, b: y };
+    if (Traffic.boxes().some(b => boxHit(me, b))) return false;
+    if (!ignoreCar && boxHit(me, carBox(this.state.car.x, this.state.car.y, this.state.car.dir))) return false;
+    return true;
   },
   talk(n) {
     this.achieve('first_words', true);
@@ -172,19 +205,23 @@ const Game = {
     };
     const sync = () => { ['sw-skin', 'sw-outfit', 'sw-head', 'sw-headc'].forEach((id, j) => { const key = ['skin', 'outfit', 'head', 'headColor'][j]; $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', String(draft.look[key]) === b.dataset.v)); }); };
     sw('sw-skin', SKINS, 'skin', true); sw('sw-outfit', OUTFITS, 'outfit', true); sw('sw-head', HEADS, 'head', false); sw('sw-headc', HEADC, 'headColor', true); sync();
+    const carBox_ = $('sw-car'); carBox_.innerHTML = '';
+    CAR_COLORS.forEach(col => { const b = document.createElement('button'); b.className = 'sw' + (draft.car.col === col ? ' on' : ''); b.style.background = col;
+      b.onclick = () => { draft.car.col = col; SFX.horn(); carBox_.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b)); }; carBox_.appendChild(b); });
     const pv = $('create-preview').getContext('2d'); let f = 0;
     clearInterval(this.pvTimer);
-    this.pvTimer = setInterval(() => { f++; pv.setTransform(1, 0, 0, 1, 0, 0); pv.clearRect(0, 0, 96, 112); pv.setTransform(6, 0, 0, 6, 0, 0); drawChar(pv, 8, 17.5, draft.look, [0, 3, 1, 2][(f / 8 | 0) % 4], 1 + (f % 2)); }, 160);
+    this.pvTimer = setInterval(() => { f++; pv.setTransform(1, 0, 0, 1, 0, 0); pv.clearRect(0, 0, 96, 112); pv.setTransform(3, 0, 0, 3, 0, 0); drawCarTop(pv, 16, 19, 3, draft.car.col); drawChar(pv, 16, 35, draft.look, [0, 3, 1, 2][(f / 8 | 0) % 4], 1 + (f % 2)); }, 160);
   },
   begin(state) {
     clearInterval(this.pvTimer);
-    this.state = state; this.player = { x: state.x, y: state.y, dir: state.dir || 0, look: state.look, moving: false };
+    this.state = state; this.player = { x: state.x, y: state.y, dir: state.dir || 0, look: state.look, moving: false, inCar: !!state.inCar, sp: 0 };
+    if (state.inCar) { this.player.x = state.car.x; this.player.y = state.car.y; this.player.dir = state.car.dir; }
     this.cam.x = Math.max(0, Math.min(MW * T - this.vw, state.x - this.vw / 2)); this.cam.y = Math.max(0, Math.min(MH * T - this.vh, state.y - this.vh / 2));
     $('screen-create').hidden = true; $('screen-title').hidden = true; $('hud').hidden = false; this.mode = 'play'; this.pause = false;
-    SFX.init(); SFX.music(); this.updateHUD(); this.save();
+    SFX.init(); SFX.music(); if (this.player.inCar) SFX.engineStart(); this.updateHUD(); this.save();
     if (state.questStep === 0 && !state.introSeen) {
       state.introSeen = true;
-      this.dialog([{ who: 'Welcome', en: `Welcome, ${state.name}! Walk with the arrow keys. Press Space to talk.`, ar: 'امشِ بالأسهم، واضغط Space عشان تتكلم مع الناس.' }, { who: 'Welcome', en: 'Look for the yellow ! — someone needs your help.', ar: 'دوّر على علامة ! الصفراء — فيه أحد يحتاجك.' }]);
+      this.dialog([{ who: 'Welcome', en: `Welcome, ${state.name}! Walk with the arrow keys. Press Space to talk.`, ar: 'امشِ بالأسهم، واضغط Space عشان تتكلم مع الناس.' }, { who: 'Welcome', en: 'Your uncle parked the car by your house. Stand next to it and press Space to drive.', ar: 'عمك وقّف السيارة جنب البيت. وقف جنبها واضغط Space عشان تسوق.' }, { who: 'Welcome', en: 'Look for the yellow ! — someone needs your help.', ar: 'دوّر على علامة ! الصفراء — فيه أحد يحتاجك.' }]);
     }
   },
 
@@ -196,7 +233,15 @@ const Game = {
     const cv = $('game'); cv.width = this.vw; cv.height = this.vh; cv.style.width = this.vw * this.scale + 'px'; cv.style.height = this.vh * this.scale + 'px';
     this.ctx = cv.getContext('2d'); this.ctx.imageSmoothingEnabled = false;
   },
+  carBlocked(b) { return World.npcs.some(n => boxHit(b, { l: n.x - 5, r: n.x + 5, t: n.y - 6, b: n.y + 1 })) || Traffic.boxes().some(t => boxHit(b, t)); },
   update(dt, time) {
+    if (this.mode === 'intro') { Intro.update(dt); return; }
+    const pl = this.mode === 'play' ? this.player : null, others = [];
+    if (pl) {
+      others.push({ box: pl.inCar ? carBox(pl.x, pl.y, pl.dir) : { l: pl.x - 5, r: pl.x + 5, t: pl.y - 6, b: pl.y + 1 }, honk: true });
+      if (!pl.inCar) others.push({ box: carBox(this.state.car.x, this.state.car.y, this.state.car.dir) });
+    }
+    Traffic.update(dt, time, others);
     if (this.mode === 'title' || this.mode === 'create') { // slow pan for the title screen
       const maxX = MW * T - this.vw, maxY = MH * T - this.vh;
       this.cam.x = (Math.sin(time / 9000) * 0.5 + 0.5) * Math.max(0, maxX); this.cam.y = Math.max(0, Math.min(maxY, 8 * T + Math.sin(time / 7000) * 40));
@@ -205,10 +250,20 @@ const Game = {
     const p = this.player, k = this.keys;
     let dx = (k.right ? 1 : 0) - (k.left ? 1 : 0), dy = (k.down ? 1 : 0) - (k.up ? 1 : 0);
     p.moving = false;
-    if (!this.pause && (dx || dy)) {
+    if (p.inCar) {
+      const want = !this.pause && (dx || dy);
+      if (want) {
+        const nd = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 2 : 3) : (dy < 0 ? 1 : 0), nb = carBox(p.x, p.y, nd);
+        if (nd !== p.dir && boxFree(nb) && !this.carBlocked(nb)) { p.dir = nd; p.sp *= 0.6; }
+      }
+      p.sp += ((want ? 135 : 0) - p.sp) * Math.min(1, dt * (want ? 2.2 : 4));
+      const v = [[0, 1], [0, -1], [-1, 0], [1, 0]][p.dir], nx = p.x + v[0] * p.sp * dt, ny = p.y + v[1] * p.sp * dt, nb = carBox(nx, ny, p.dir);
+      if (boxFree(nb) && !this.carBlocked(nb)) { p.x = nx; p.y = ny; } else { if (p.sp > 50) SFX.bump(); p.sp = 0; }
+      SFX.engineSet(p.sp / 135); p.moving = p.sp > 5;
+    } else if (!this.pause && (dx || dy)) {
       if (dx && dy) { dx *= 0.707; dy *= 0.707; }
       p.dir = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 2 : 3) : (dy < 0 ? 1 : 0);
-      const sp = 72 * dt, free = (x, y) => !World.solidAt(x - 4, y - 3) && !World.solidAt(x + 4, y - 3) && !World.solidAt(x - 4, y) && !World.solidAt(x + 4, y) && !World.npcs.some(n => Math.abs(n.x - x) < 9 && Math.abs(n.y - y) < 6);
+      const sp = 72 * dt, free = (x, y) => this.walkFree(x, y);
       const nx = p.x + dx * sp, ny = p.y + dy * sp;
       if (free(nx, p.y)) p.x = nx; if (free(p.x, ny)) p.y = ny;
       p.moving = true; this.walked += sp;
@@ -228,14 +283,22 @@ const Game = {
     const dt = Math.min(0.05, (time - (this.lt || time)) / 1000); this.lt = time;
     this.update(dt, time);
     const c = this.ctx; c.fillStyle = '#1b1430'; c.fillRect(0, 0, this.vw, this.vh);
-    World.draw(c, this.cam, time, this.mode === 'play' ? this.player : null, this.mode === 'play' ? this.marks() : []);
+    if (this.mode === 'intro') Intro.draw(c, this.vw, this.vh, time);
+    else {
+      const play = this.mode === 'play', p = this.player, extra = Traffic.ents(c);
+      if (play) {
+        const car = p.inCar ? { x: p.x, y: p.y, dir: p.dir } : this.state.car;
+        extra.push({ y: car.y, d: () => drawCarTop(c, car.x, car.y, car.dir, this.state.car.col) });
+      }
+      World.draw(c, this.cam, time, play && !p.inCar ? p : null, play ? this.marks() : [], extra);
+    }
     // warm late-afternoon tint
     c.fillStyle = 'rgba(255,170,90,.06)'; c.fillRect(0, 0, this.vw, this.vh);
     requestAnimationFrame(t2 => this.frame(t2));
   },
 
   init() {
-    applyLang(); World.build(); this.resize(); addEventListener('resize', () => this.resize());
+    applyLang(); World.build(); Traffic.init(); this.resize(); addEventListener('resize', () => this.resize());
     const map = { ArrowUp: 'up', KeyW: 'up', ArrowDown: 'down', KeyS: 'down', ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right' };
     addEventListener('keydown', e => {
       if (e.target.matches('input,textarea')) return;
@@ -255,8 +318,9 @@ const Game = {
       b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
     });
     $('dialog').onclick = e => { if (e.target.closest('#dlg-say')) return; this.advance(); };
-    $('dlg-say').onclick = () => { if (this.cur) Voice.say(this.cur.en, { kind: /noura|um khalid/i.test(this.cur.who) ? 'f' : 'm', rate: 0.9 }); };
-    $('btn-new').onclick = () => this.startCreate();
+    $('dlg-say').onclick = () => { if (this.cur) Voice.say(this.cur.en, { kind: this.cur.voice || (/noura|um khalid/i.test(this.cur.who) ? 'f' : 'm'), rate: 0.9 }); };
+    $('btn-new').onclick = () => { SFX.init(); $('screen-title').hidden = true; Intro.start(() => this.startCreate()); };
+    $('btn-skip').onclick = () => Intro.finish();
     $('btn-continue').onclick = () => { SFX.init(); this.begin(this.load()); };
     $('btn-go').onclick = () => { const n = $('in-name').value.trim(); this.draft.name = n ? n.slice(0, 12) : 'Player'; this.begin(this.draft); };
     $('in-name').addEventListener('keydown', e => { if (e.key === 'Enter') $('btn-go').click(); });
@@ -271,12 +335,12 @@ const Game = {
     requestAnimationFrame(t2 => this.frame(t2));
   },
   action() {
-    if (this.mode === 'title') { return; }
-    if (this.mode !== 'play') return;
+    if (this.mode === 'title' || this.mode === 'create') return;
     if (!$('dialog').hidden) return this.advance();
+    if (this.mode !== 'play') return;
     if (this.pause) return;
     this.interact();
   },
 };
-(document.fonts && document.fonts.load ? Promise.all([document.fonts.load('10px "Pixelify Sans"'), document.fonts.ready]).catch(() => { }) : Promise.resolve())
+(document.fonts && document.fonts.load ? Promise.all([document.fonts.load('10px "Pixelify Sans"'), document.fonts.load('10px "Readex Pro"', 'أهلا'), document.fonts.ready]).catch(() => { }) : Promise.resolve())
   .then(() => Game.init());

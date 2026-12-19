@@ -7,9 +7,9 @@ const World = {
     const g = this.ground = new Uint8Array(MW * MH); // 0 grass 1 sand 2 water
     const s = this.solid = new Uint8Array(MW * MH);
     const set = (x, y, v) => { if (x >= 0 && y >= 0 && x < MW && y < MH) g[y * MW + x] = v; };
-    for (let x = 1; x < MW - 1; x++) { set(x, 16, 1); set(x, 17, 1); }
     for (let y = 1; y < MH - 1; y++) { set(22, y, 1); set(23, y, 1); }
-    [[13, 14], [13, 15], [29, 14], [29, 15], [39, 13], [39, 14], [39, 15]].forEach(([x, y]) => set(x, y, 1));
+    for (let x = 0; x < MW; x++) { set(x, 16, 3); set(x, 17, 3); } // asphalt main road
+    [[13, 14], [13, 15], [14, 14], [15, 14], [14, 15], [15, 15], [16, 14], [16, 15], [29, 14], [29, 15], [39, 13], [39, 14], [39, 15]].forEach(([x, y]) => set(x, y, 1));
     for (let y = 18; y < 25; y++) for (let x = 5; x < 18; x++) if (y === 18 || y >= 22) set(x, y, 1); // souq lane
     for (let y = 18; y < 26; y++) for (let x = 27; x < 34; x++) if (Math.hypot(x - 30, y - 23) < 3.6) set(x, y, 1); // well square
     for (let y = 1; y < 11; y++) for (let x = 1; x < 14; x++) if (((x - 7) / 4.6) ** 2 + ((y - 5) / 3.1) ** 2 < 1) { set(x, y, 2); }
@@ -47,7 +47,7 @@ const World = {
     // palms
     const blocked = (x, y) => {
       if (x < 1 || y < 1 || x >= MW - 1 || y >= MH - 1) return true;
-      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const k = (y + j) * MW + (x + i); if (g[k] === 1 || g[k] === 2) return true; }
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const k = (y + j) * MW + (x + i); if (g[k]) return true; }
       if (s[y * MW + x]) return true;
       if (this.buildings.some(b => x >= b.x - 1 && x <= b.x + b.w && y >= b.y - 2 && y <= b.y + b.h + 1)) return true;
       if (this.npcs.some(n => Math.abs(n.x / T - x) < 2 && Math.abs(n.y / T - y) < 2)) return true;
@@ -72,15 +72,19 @@ const World = {
     const c = base.getContext('2d'), tc = top.getContext('2d');
     for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
       const v = this.ground[y * MW + x], px = x * T, py = y * T;
-      if (v === 0) drawGrass(c, px, py, r); else if (v === 1) drawSand(c, px, py, r); else drawWater(c, px, py, r);
+      if (v === 0) drawGrass(c, px, py, r); else if (v === 1) drawSand(c, px, py, r); else if (v === 3) drawRoad(c, px, py, r); else drawWater(c, px, py, r);
     }
+    // road curbs + dashed centre line
+    c.fillStyle = '#cfc4ad'; c.fillRect(0, 16 * T, MW * T, 2); c.fillRect(0, 18 * T - 2, MW * T, 2);
+    c.fillStyle = '#f2e6c8'; for (let x = 0; x < MW * T; x += 14) if (x < 21 * T || x > 24 * T) c.fillRect(x + 2, 17 * T - 1, 7, 2);
+    c.fillStyle = '#f4f1ea'; for (let i = 0; i < 4; i++) { c.fillRect(22 * T - 6, 16 * T + 3 + i * 7, 4, 4); c.fillRect(24 * T + 2, 16 * T + 3 + i * 7, 4, 4); } // crossing
     // soft edges: sand border next to grass, shore next to water
     for (let y = 1; y < MH - 1; y++) for (let x = 1; x < MW - 1; x++) {
       const v = this.ground[y * MW + x]; if (v !== 0) continue;
       const n = [[0, -1], [0, 1], [-1, 0], [1, 0]];
       n.forEach(([dx, dy]) => {
         const w = this.ground[(y + dy) * MW + x + dx]; if (!w) return;
-        c.fillStyle = w === 1 ? PAL.sandD : '#d8c08a';
+        c.fillStyle = w === 1 ? PAL.sandD : w === 3 ? '#b9ae96' : '#d8c08a';
         const px = x * T, py = y * T;
         for (let i = 0; i < 16; i += 2) {
           if (r() < 0.55) {
@@ -110,7 +114,7 @@ const World = {
   buildingAt(px, py) { const x = px / T | 0, y = py / T | 0; return this.buildings.find(b => x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h); },
   signAt(px, py) { const x = px / T | 0, y = py / T | 0; return this.signs.find(n => n.x === x && n.y === y); },
   npcNear(px, py, d = 14) { return this.npcs.find(n => Math.hypot(n.x - px, n.y - 4 - py) < d); },
-  draw(ctx, cam, time, player, marks) {
+  draw(ctx, cam, time, player, marks, extra) {
     ctx.drawImage(this.base, cam.x | 0, cam.y | 0, ctx.canvas.width, ctx.canvas.height, 0, 0, ctx.canvas.width, ctx.canvas.height);
     ctx.save(); ctx.translate(-(cam.x | 0), -(cam.y | 0));
     // water sparkle
@@ -121,6 +125,7 @@ const World = {
     // entities sorted by y
     const ents = this.npcs.map(n => ({ y: n.y, d: () => drawChar(ctx, n.x, n.y + Math.round(Math.sin(time / 500 + n.x) * 0.6), n.look, n.dir, 0) }));
     if (player) ents.push({ y: player.y, d: () => drawChar(ctx, player.x, player.y, player.look, player.dir, player.moving ? 1 + ((time / 140 | 0) % 2) : 0) });
+    if (extra) ents.push(...extra);
     ents.sort((a, b) => a.y - b.y).forEach(e => e.d());
     ctx.restore();
     ctx.drawImage(this.top, cam.x | 0, cam.y | 0, ctx.canvas.width, ctx.canvas.height, 0, 0, ctx.canvas.width, ctx.canvas.height);
