@@ -25,7 +25,8 @@
       </div>
     </div>
     <div class="hud-right">
-      <div class="coins"><span class="date-ico"></span><b id="hud-dates">0</b></div>
+      <div class="coins"><b id="hud-clock"></b></div><div class="coins"><b id="hud-dates">0</b></div>
+      <button class="btn small phone-btn" id="btn-phone">Phone<em id="ph-badge" hidden>0</em></button>
       <button class="btn small" id="btn-dash" data-t="profile">Profile</button>
       <button class="btn small" id="btn-lang">عربي</button>
       <button class="btn small icon" id="btn-sound" aria-label="Sound">♪</button>
@@ -74,20 +75,32 @@
     <div class="dlg-who" id="dlg-who"></div>
     <div class="dlg-en" id="dlg-en" dir="ltr"></div>
     <div class="dlg-ar" id="dlg-ar" dir="rtl"></div>
+    <div id="dlg-choices" class="dlg-choices"></div>
     <div class="dlg-row">
       <button class="btn small" id="dlg-say" aria-label="Listen">▶ <span data-t="hear">Hear it</span></button>
       <span class="dlg-next">▼</span>
     </div>
   </div>
 
-  <!-- Mission panel -->
-  <div id="mission" hidden>
-    <div class="panel mission">
-      <div class="m-head">
-        <div class="m-steps" id="m-steps"></div>
-        <button class="btn small" id="m-close" data-t="leave">Leave</button>
-      </div>
-      <div id="m-body"></div>
+  <!-- Path choice -->
+  <div id="screen-path" class="screen" hidden>
+    <div class="panel"><h2>Choose your life</h2><div id="path-cards" class="path-cards"></div></div>
+  </div>
+
+  <!-- Phone -->
+  <div id="phone" hidden>
+    <div class="phone">
+      <div class="ph-bar"><span id="ph-time">9:41</span><span>●●● 5G ▮</span></div>
+      <div id="ph-screen"></div>
+      <div class="ph-nav"><button id="ph-home" aria-label="Home">◯</button><button id="ph-close">Close</button></div>
+    </div>
+  </div>
+
+  <!-- Conversation scene -->
+  <div id="scene" hidden>
+    <div class="panel scene">
+      <div class="sc-head"><canvas id="sc-face" width="64" height="72"></canvas><div><b id="sc-name"></b><div class="note" id="sc-role"></div></div></div>
+      <div id="sc-body"></div>
     </div>
   </div>
 
@@ -117,7 +130,7 @@
 <script src="js/cars.js"></script>
 <script src="js/intro.js"></script>
 <script src="js/english.js"></script>
-<script src="js/mission.js"></script>
+<script src="js/life.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

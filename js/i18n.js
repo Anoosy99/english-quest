@@ -3,7 +3,7 @@
 const STR = {
   en: {
     working: 'working title', newGame: 'New game', continue: 'Continue',
-    tagline: 'A pixel village where English is your superpower. Talk, listen, read and write your way through the world.',
+    tagline: 'Live your 20s in a pixel city. University, jobs, travel: your English decides how far you go.',
     hintKeys: 'Arrows / WASD to walk  ·  Space to talk',
     create: 'Who\'s stepping out of the car?', carColor: 'Car colour', name: 'Your name', skin: 'Skin', outfit: 'Outfit', head: 'Head', headColor: 'Colour', gender: 'I am a', male: 'Boy', female: 'Girl',
     go: 'Start adventure', profile: 'Profile', close: 'Close', leave: 'Leave', lv: 'LV', quest: 'QUEST', hear: 'Hear it',
@@ -19,7 +19,7 @@ const STR = {
   },
   ar: {
     working: 'اسم مؤقت', newGame: 'لعبة جديدة', continue: 'كمّل',
-    tagline: 'قرية بكسل، والإنجليزي هو قوّتك الخارقة. تكلّم، اسمع، اقرأ واكتب عشان تتقدّم في العالم.',
+    tagline: 'عيش العشرينات في مدينة بكسل. جامعة، وظيفة، سفر: إنجليزيك يقرر وين توصل.',
     hintKeys: 'الأسهم / WASD للمشي  ·  Space للكلام',
     create: 'مين بينزل من السيارة؟', carColor: 'لون السيارة', name: 'اسمك', skin: 'البشرة', outfit: 'اللبس', head: 'الراس', headColor: 'اللون', gender: 'أنا', male: 'ولد', female: 'بنت',
     go: 'ابدأ المغامرة', profile: 'ملفي', close: 'إغلاق', leave: 'اطلع', lv: 'مستوى', quest: 'المهمة', hear: 'اسمعها',

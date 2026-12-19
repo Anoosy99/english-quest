@@ -17,25 +17,22 @@ const World = {
     this.buildings = [
       { id: 'home', type: 'house', x: 11, y: 9, w: 6, h: 5, door: { x: 13, y: 13 } },
       { id: 'cafe', type: 'cafe', x: 26, y: 8, w: 8, h: 6, door: { x: 29, y: 13 } },
-      { id: 'school', type: 'school', x: 36, y: 7, w: 7, h: 6, door: { x: 39, y: 12 } },
-      { id: 'stall1', type: 'stall', x: 6, y: 20, w: 3, h: 2, color: '#d23a3a', goods: ['#f39c28', '#7a3f1a'] },
-      { id: 'stall2', type: 'stall', x: 10, y: 20, w: 3, h: 2, color: '#3b6fd8', goods: ['#c0392b', '#e8b04a', '#5e9437'] },
-      { id: 'stall3', type: 'stall', x: 14, y: 20, w: 3, h: 2, color: '#7b4fc8', goods: ['#f4f1ea', '#d9922e'] },
+      { id: 'uni', type: 'school', x: 36, y: 7, w: 7, h: 6, door: { x: 39, y: 12 } },
+      { id: 'office', type: 'office', x: 7, y: 19, w: 6, h: 4, door: { x: 9, y: 22 } },
       { id: 'well', type: 'well', x: 29, y: 22, w: 2, h: 2 },
       { id: 'gate', type: 'gate', x: 45, y: 13, w: 3, h: 6 },
     ];
     this.signs = [
-      { x: 19, y: 14, id: 'welcome', en: 'WELCOME TO THE VILLAGE. Café: go east. Souq: go south-west.', ar: 'أهلاً بك في القرية. المقهى: روح شرق. السوق: جنوب غرب.' },
-      { x: 41, y: 14, id: 'school', en: 'SCHOOL. Opening soon. Classes start in the next mission.', ar: 'المدرسة. تفتح قريب. الدروس تبدأ في المهمة الجاية.' },
-      { x: 43, y: 15, id: 'town', en: 'THE TOWN (A2) is behind this gate. The gate opens when your four skills are strong.', ar: 'المدينة (A2) ورا هالبوابة. تفتح لما تكون مهاراتك الأربع قوية.' },
-      { x: 26, y: 15, id: 'menu', en: 'CAFÉ MENU outside: Karak 3, Coffee 5, Juice 8. Open 7 am to 11 pm.', ar: 'منيو المقهى برا: كرك ٣، قهوة ٥، عصير ٨. مفتوح من ٧ الصبح إلى ١١ بالليل.' },
+      { x: 19, y: 14, id: 'welcome', en: 'CITY CENTRE. Coffee shop: east. University: north-east. Business Tower: south-west. Airport: far east.', ar: 'وسط المدينة. الكوفي: شرق. الجامعة: شمال شرق. البرج: جنوب غرب. المطار: أقصى الشرق.' },
+      { x: 41, y: 14, id: 'school', en: 'UNIVERSITY. Classes: Sunday to Thursday, 8 am to 4 pm. Students only.', ar: 'الجامعة. الدوام: من الأحد للخميس، ٨ الصبح إلى ٤ العصر. للطلاب فقط.' },
+      { x: 43, y: 15, id: 'town', en: 'AIRPORT. International departures. Check in 3 hours before your flight.', ar: 'المطار. رحلات دولية. سجّل قبل الرحلة بـ٣ ساعات.' },
+      { x: 26, y: 15, id: 'menu', en: 'MENU: Flat white 14, Spanish latte 16, Karak 5, Cookie 9. Open 7 am to midnight.', ar: 'المنيو: فلات وايت ١٤، سبانش لاتيه ١٦، كرك ٥، كوكيز ٩. مفتوح من ٧ الصبح إلى ١٢ بالليل.' },
     ];
     this.npcs = [
       { id: 'anas', name: 'Anas', x: 17 * T + 8, y: 15 * T + 6, dir: 0, look: { skin: 2, outfit: '#3b6fd8', head: 'cap', headColor: '#2f2f38' } },
-      { id: 'abusaad', name: 'Abu Saad', x: 31 * T + 8, y: 15 * T + 2, dir: 0, look: { skin: 2, outfit: '#f4f1ea', head: 'shemagh', headColor: '#d23a3a' } },
-      { id: 'guard', name: 'Guard Majed', x: 44 * T + 6, y: 15 * T + 10, dir: 2, look: { skin: 2, outfit: '#5b6b3a', head: 'cap', headColor: '#3d4a26' } },
-      { id: 'saleh', name: 'Grandpa Saleh', x: 32 * T + 10, y: 23 * T + 8, dir: 2, look: { skin: 1, outfit: '#c9b48a', head: 'ghutra', headColor: '#f4f1ea' } },
-      { id: 'umkhalid', name: 'Um Khalid', x: 11 * T + 8, y: 23 * T + 4, dir: 0, look: { skin: 3, outfit: '#2f2f38', head: 'hijab', headColor: '#2f2f38', gender: 'f' } },
+      { id: 'barista', name: 'Faisal (barista)', x: 31 * T + 8, y: 15 * T + 2, dir: 0, look: { skin: 2, outfit: '#2f2f38', head: 'cap', headColor: '#2a9d8f' } },
+      { id: 'guard', name: 'Airport staff', x: 44 * T + 6, y: 15 * T + 10, dir: 2, look: { skin: 2, outfit: '#1f3d6b', head: 'cap', headColor: '#1f3d6b' } },
+      { id: 'saleh', name: 'Uncle Saleh', x: 32 * T + 10, y: 23 * T + 8, dir: 2, look: { skin: 1, outfit: '#c9b48a', head: 'ghutra', headColor: '#f4f1ea' } },
     ];
     // solids
     for (let i = 0; i < MW * MH; i++) if (g[i] === 2) { s[i] = 1; this.water.push(i); }

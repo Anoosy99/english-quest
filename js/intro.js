@@ -3,11 +3,11 @@ const Intro = {
   active: false, dist: 0, speed: 1, arrive: false, stopAt: 0, fade: 0, dust: [], cb: null,
   lines: [
     { who: 'Radio', voice: 'f', en: 'Good evening, drivers! It is very hot today: 42 degrees. Drive safe and drink water!', ar: '(الراديو) مساء الخير! الجو حار مرة اليوم: ٤٢ درجة. سوقوا بحذر واشربوا موية!' },
-    { who: 'Uncle Fahad', voice: 'm', en: 'We are almost there! You will love the village.', ar: 'قربنا نوصل! القرية بتعجبك.' },
-    { who: 'Uncle Fahad', voice: 'm', en: 'People there speak English. Everyone. The shop, the café, even the guard!', ar: 'الناس هناك يتكلمون إنجليزي. الكل: الدكان، المقهى، حتى الحارس!' },
-    { who: 'Uncle Fahad', voice: 'm', en: 'Don\'t worry. Talk to people, and you will learn fast.', ar: 'ما فيه داعي للقلق. اللي يكلّم الناس يتعلّم بسرعة.' },
+    { who: 'Uncle Fahad', voice: 'm', en: 'Almost there! New city, new apartment, new life.', ar: 'قربنا نوصل! مدينة جديدة، شقة جديدة، حياة جديدة.' },
+    { who: 'Uncle Fahad', voice: 'm', en: 'In the city, English opens every door: university, jobs, travel.', ar: 'في المدينة، الإنجليزي يفتح كل الأبواب: الجامعة، الوظايف، السفر.' },
+    { who: 'Uncle Fahad', voice: 'm', en: 'Don\'t worry. Use it every day, and you will get better fast.', ar: 'ما فيه داعي للقلق. اللي يكلّم الناس يتعلّم بسرعة.' },
     { who: 'Phone', voice: 'm', en: 'New message from Anas: "Hi! Are you here yet? Come and find me!"', ar: 'رسالة جديدة من أنس: "هلا! وصلتوا؟ تعالوا دوّروني!"' },
-    { who: 'Uncle Fahad', voice: 'm', en: 'Look! There it is. Welcome to the village!', ar: 'هذي هي القرية! أهلاً وسهلاً!' },
+    { who: 'Uncle Fahad', voice: 'm', en: 'Look! There it is. Welcome to the city!', ar: 'هذي هي القرية! أهلاً وسهلاً!' },
   ],
   start(cb) {
     this.cb = cb; this.active = true; this.dist = 0; this.speed = 1; this.arrive = false; this.fade = 0; this.dust = []; this.done = false;
@@ -65,7 +65,7 @@ const Intro = {
       c.fillStyle = '#5a321a'; c.fillRect(sxn - 2, roadY - 26, 3, 26); c.fillRect(sxn + 46, roadY - 26, 3, 26);
       c.fillStyle = '#2a9d8f'; c.fillRect(sxn - 6, roadY - 44, 60, 22); c.fillStyle = '#f4f1ea'; c.fillRect(sxn - 4, roadY - 42, 56, 18);
       c.fillStyle = '#1b1430'; c.font = '8px "Pixelify Sans", "Readex Pro"'; c.textAlign = 'center'; c.textBaseline = 'middle';
-      c.fillText('THE VILLAGE', sxn + 24, roadY - 37); c.fillText('أهلاً وسهلاً', sxn + 24, roadY - 28);
+      c.fillText('THE CITY', sxn + 24, roadY - 37); c.fillText('أهلاً وسهلاً', sxn + 24, roadY - 28);
     }
     // dust
     const cx = Math.round(w * 0.32), cy = roadY + 20;

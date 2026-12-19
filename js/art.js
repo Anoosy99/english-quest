@@ -178,7 +178,7 @@ function drawBuilding(c, b, r) {
     // sign board
     c.fillStyle = PAL.woodD; c.fillRect(x + w / 2 - 30, y + 18, 60, 16); c.fillStyle = '#2f3b2f'; c.fillRect(x + w / 2 - 28, y + 20, 56, 12);
     c.fillStyle = '#ffd27a'; c.font = '10px "Pixelify Sans", "Readex Pro"'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText('CAFÉ  قهوة', x + w / 2, y + 26.5);
+    c.fillText('COFFEE  قهوة', x + w / 2, y + 26.5);
     // striped awning
     for (let i = 0; i < w; i += 8) { c.fillStyle = (i / 8) % 2 ? '#f4f1ea' : '#2a9d8f'; c.fillRect(x + i, y + 38, 8, 8); c.fillRect(x + i + 1, y + 46, 6, 2); }
     door(c, dx + 2, y + h - 24, 12, 24, '#6b3f22', '#8a5a33');
@@ -190,9 +190,14 @@ function drawBuilding(c, b, r) {
     for (let i = 10; i < w - 16; i += 22) najdiWindow(c, x + i, y + 40);
     door(c, dx, y + h - 24, 16, 24, '#3b6fd8', '#9fc3ff');
     c.fillStyle = '#2f2f38'; c.fillRect(x + w - 10, y - 18, 2, 30); c.fillStyle = '#ef6b4a'; c.fillRect(x + w - 8, y - 18, 10, 6);
-    c.fillStyle = '#2f3b2f'; c.fillRect(x + 8, y + 20, 46, 12); c.fillStyle = '#f6f0dc'; c.font = '9px "Pixelify Sans"'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('SCHOOL', x + 12, y + 26.5);
-    // padlock
-    c.fillStyle = '#f2b43c'; c.fillRect(dx + 5, y + h - 14, 6, 5); c.fillStyle = '#3a2a20'; c.fillRect(dx + 6, y + h - 17, 4, 1); c.fillRect(dx + 6, y + h - 17, 1, 3); c.fillRect(dx + 9, y + h - 17, 1, 3);
+    c.fillStyle = '#2f3b2f'; c.fillRect(x + 8, y + 20, 64, 12); c.fillStyle = '#f6f0dc'; c.font = '9px "Pixelify Sans"'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('UNIVERSITY', x + 12, y + 26.5);
+  }
+  if (b.type === 'office') { // glass tower
+    const top = y - 30;
+    c.fillStyle = '#8fa3b8'; c.fillRect(x, top, w, h + 30); c.fillStyle = '#6f8499'; c.fillRect(x + w - 6, top, 6, h + 30);
+    for (let j = top + 12; j < y + h - 22; j += 9) for (let i = x + 4; i < x + w - 10; i += 9) { c.fillStyle = (i + j) % 3 ? '#3d6e9e' : '#5d8fbe'; c.fillRect(i, j, 7, 6); c.fillStyle = '#a9cbe8'; c.fillRect(i, j, 2, 1); }
+    c.fillStyle = '#1b1430'; c.fillRect(x + 6, top + 2, w - 12, 8); c.fillStyle = '#f2b43c'; c.font = '7px "Pixelify Sans"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('BUSINESS TOWER', x + w / 2, top + 6.5);
+    c.fillStyle = '#2e4560'; c.fillRect(dx - 2, y + h - 20, 20, 20); c.fillStyle = '#6f97b8'; c.fillRect(dx, y + h - 18, 7, 18); c.fillRect(dx + 9, y + h - 18, 7, 18);
   }
   if (b.type === 'stall') {
     c.fillStyle = PAL.wood; c.fillRect(x + 2, y + 6, 2, h - 6); c.fillRect(x + w - 4, y + 6, 2, h - 6);
@@ -210,6 +215,7 @@ function drawBuilding(c, b, r) {
     c.fillStyle = PAL.wood; for (let i = x + 17; i < x + w - 17; i += 4) c.fillRect(i, y + 15, 3, h - 16);
     c.fillStyle = '#3a2a20'; c.fillRect(x + 16, y + 30, w - 32, 2); c.fillRect(x + 16, y + h - 20, w - 32, 2);
     c.fillStyle = '#f2b43c'; c.fillRect(x + w / 2 - 3, y + h / 2, 6, 6);
+    c.fillStyle = '#1f3d6b'; c.fillRect(x + 2, y - 22, w - 4, 11); c.fillStyle = '#fff'; c.font = '8px "Pixelify Sans"'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('AIRPORT', x + w / 2, y - 16);
   }
   if (b.type === 'well') {
     c.fillStyle = '#9a8a70'; c.fillRect(x + 2, y + 8, w - 4, h - 10); c.fillStyle = '#7d6f58'; for (let i = 0; i < w - 4; i += 5) c.fillRect(x + 2 + i, y + 8, 1, h - 10);
