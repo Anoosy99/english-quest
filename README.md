@@ -9,6 +9,8 @@ python -m http.server 5610 --bind 127.0.0.1
 ```
 Open http://127.0.0.1:5610 in Chrome or Edge (needed for the microphone step).
 
+Live: https://english-quest-nu-beryl.vercel.app (auto-deploys from main on Vercel)
+
 ## What's in v0.1
 - Opening scene: sunset desert drive with your uncle (radio, phone message, spoken English) → arrives at the village
 - Title screen, character creator ("Who's stepping out of the car?") (skin, thobe/outfit, shemagh/ghutra/cap/hijab/hair)
