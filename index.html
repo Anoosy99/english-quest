@@ -27,6 +27,7 @@
     <div class="hud-right">
       <div class="coins"><b id="hud-clock"></b></div><div class="coins"><b id="hud-dates">0</b></div>
       <button class="btn small phone-btn" id="btn-phone">Phone<em id="ph-badge" hidden>0</em></button>
+      <button class="btn small help-btn" id="btn-help" aria-label="Help">?</button>
       <button class="btn small" id="btn-dash" data-t="profile">Profile</button>
       <button class="btn small" id="btn-lang">عربي</button>
       <button class="btn small icon" id="btn-sound" aria-label="Sound">♪</button>
@@ -90,7 +91,8 @@
   <!-- Phone -->
   <div id="phone" hidden>
     <div class="phone">
-      <div class="ph-bar"><span id="ph-time">9:41</span><span>●●● 5G ▮</span></div>
+      <div class="ph-bar"><span id="ph-time">9:41</span><button class="ph-help" id="ph-help">? Help</button><span>●●● 5G ▮</span></div>
+      <div id="ph-hint" class="hint" hidden></div>
       <div id="ph-screen"></div>
       <div class="ph-nav"><button id="ph-home" aria-label="Home">◯</button><button id="ph-close">Close</button></div>
     </div>
@@ -99,7 +101,8 @@
   <!-- Conversation scene -->
   <div id="scene" hidden>
     <div class="panel scene">
-      <div class="sc-head"><canvas id="sc-face" width="64" height="72"></canvas><div><b id="sc-name"></b><div class="note" id="sc-role"></div></div></div>
+      <div class="sc-head"><canvas id="sc-face" width="64" height="72"></canvas><div style="flex:1"><b id="sc-name"></b><div class="note" id="sc-role"></div></div><button class="btn small help-btn" id="sc-help">? Help</button></div>
+      <div id="sc-hint" class="hint" hidden></div>
       <div id="sc-body"></div>
     </div>
   </div>
@@ -121,6 +124,7 @@
   </div>
 
   <button class="btn small" id="btn-skip" hidden>Skip ▶▶</button>
+  <div id="help" class="hint" hidden></div>
   <div id="toast"></div>
 </div>
 <script src="js/i18n.js"></script>
@@ -131,6 +135,7 @@
 <script src="js/intro.js"></script>
 <script src="js/english.js"></script>
 <script src="js/life.js"></script>
+<script src="js/help.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

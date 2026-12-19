@@ -72,29 +72,29 @@ const STORIES = {
 // ---------- spoken scenes ----------
 const SCENES = {
   interview: { who: 'lina', intro: 'You sit down in a small meeting room on the 3rd floor.', turns: [
-    { say: () => 'Good morning! Thank you for coming. Please, tell me a little about yourself.', min: 12, tip: 'Your name, where you are from, what you studied.',
+    { say: () => 'Good morning! Thank you for coming. Please, tell me a little about yourself.', min: 12, tip: 'Your name, where you are from, what you studied.', simple: 'She wants to know who you are: your name, your city, and what you studied.', ar: 'تبي تعرف مين {أنت|أنتِ}: اسمك، مدينتك، ووش {درست|درستي}.', starter: 'My name is ___. I am from ___. I graduated in ___ from ___ University.',
       need: [{ re: /\b(my name|i am|i'm)\b/i, en: 'Say who you are ("My name is…")' }, { re: /\b(study|studied|graduated|graduate|degree|university|college|major)\b/i, en: 'Say what you studied.' }, { re: /\b(from|live|born)\b/i, en: 'Say where you are from.' }] },
-    { say: S => `Nice. Why do you want to work at ${COMPANIES[S.life.try % 3]}?`, min: 9, tip: 'Start with "Because…".',
+    { say: S => `Nice. Why do you want to work at ${COMPANIES[S.life.try % 3]}?`, min: 9, tip: 'Start with "Because…".', simple: 'Why this company? Give one or two reasons.', ar: 'ليش هالشركة بالذات؟ {اعط|اعطي} سبب أو سببين.', starter: 'I want to work here because ___. I would like to learn ___.',
       need: [{ re: /\bbecause\b/i, en: 'Give a reason with "because".' }, { re: /\b(learn|grow|experience|career|team|company|interested|love|like|good|skills)\b/i, en: 'Say what you like about the job or company.' }] },
-    { say: () => 'What are your strengths?', min: 7, tip: '"I am good at…" / "I am hard-working…"',
+    { say: () => 'What are your strengths?', min: 7, tip: '"I am good at…" / "I am hard-working…"', simple: 'What are you good at?', ar: 'وش الأشياء اللي {أنت قوي|أنتِ قوية} فيها؟', starter: 'I am good at ___. I am also ___ and ___.',
       need: [{ re: /\b(good at|strength|hard.?working|organi[sz]ed|team|fast learner|communicat|creative|reliable|i am (a )?(good|great|friendly|patient|honest))/i, en: 'Name a strength ("I am good at…").' }] },
-    { say: () => 'Let me tell you about the job. We work from Sunday to Thursday, from 8 am to 4 pm. The salary is seven thousand riyals a month.', listen: true,
+    { say: () => 'Let me tell you about the job. We work from Sunday to Thursday, from 8 am to 4 pm. The salary is seven thousand riyals a month.', listen: true, simple: 'Listen for: which days you work, when work finishes, and the salary.', ar: 'انتبه لثلاث أشياء: أيام الدوام، متى يخلص الدوام، والراتب.',
       notes: { title: 'Your notes', fields: [{ l: 'Work days: from', a: ['sunday'] }, { l: 'Finish time', num: [4, 16, 400] }, { l: 'Salary (SAR)', num: [7000, 7] }] } },
-    { say: () => 'Do you have any questions for me?', min: 4, tip: 'Ask something: "When can I start?"', need: [QUESTION] },
+    { say: () => 'Do you have any questions for me?', min: 4, tip: 'Ask something: "When can I start?"', simple: 'Now you ask her one question.', ar: 'الحين {أنت|أنتِ} {اسأل|اسألي}ها سؤال واحد.', starter: 'When can I start? / How big is the team?', need: [QUESTION] },
   ], end: () => 'Thank you very much. We will email you tomorrow morning.' },
   lecture: { who: 'hassan', intro: 'Room 12 is full. Dr. Hassan smiles and points at you.', turns: [
-    { say: () => 'Good morning, everyone. Let\'s start with you. Please introduce yourself: your name, where you are from, what you study, and one hobby.', min: 14, tip: 'Name, city, major, hobby.',
+    { say: () => 'Good morning, everyone. Let\'s start with you. Please introduce yourself: your name, where you are from, what you study, and one hobby.', min: 14, tip: 'Name, city, major, hobby.', simple: 'Introduce yourself: name, city, major, and one hobby.', ar: '{عرّف|عرّفي} بنفسك: الاسم، المدينة، التخصص، وهواية.', starter: 'Hi, I am ___. I am from ___. I study ___. In my free time, I like ___.',
       need: [{ re: /\b(my name|i am|i'm)\b/i, en: 'Say your name.' }, { re: /\b(from|live)\b/i, en: 'Say where you are from.' }, { re: /\b(study|studying|major|student|business|engineering|medicine|computer|law|design)\b/i, en: 'Say what you study.' }, { re: /\b(hobby|like|love|enjoy|play|playing|watch|read|reading|gaming|football|gym)\b/i, en: 'Say a hobby ("I like…").' }] },
-    { say: () => 'Thank you. Now, homework: please read chapter two, and write one paragraph about your dream job. Send it to me by Thursday.', listen: true,
+    { say: () => 'Thank you. Now, homework: please read chapter two, and write one paragraph about your dream job. Send it to me by Thursday.', listen: true, simple: 'Listen for: which chapter, what to write about, and which day to send it.', ar: 'انتبه: أي فصل، تكتب عن وش، وأي يوم ترسله.',
       notes: { title: 'Homework notes', fields: [{ l: 'Read chapter', num: [2], a: ['two'] }, { l: 'Write about', a: ['dreamjob', 'job'] }, { l: 'Send by (day)', a: ['thursday'] }] } },
-    { say: () => 'Any questions before we finish?', min: 4, tip: 'Ask something about the class or homework.', need: [QUESTION] },
+    { say: () => 'Any questions before we finish?', min: 4, tip: 'Ask something about the class or homework.', simple: 'Ask the professor one question.', ar: '{اسأل|اسألي} الدكتور سؤال واحد.', starter: 'How long should the paragraph be? / Can I send it by email?', need: [QUESTION] },
   ], end: () => 'Great first class, everyone. See you on Tuesday!' },
   checkin: { who: 'agent', intro: 'The Falcon Air desk is busy. It\'s your turn.', turns: [
-    { say: () => 'Good afternoon! Where are you flying to today?', min: 3, tip: 'Say your destination.', need: [{ re: /manchester/i, en: 'Say "Manchester".' }, { re: /\b(i am|i'm|flying|going|to)\b/i, en: 'Use a full sentence: "I\'m flying to Manchester."' }] },
-    { say: () => 'Can I see your passport, please?', min: 2, tip: 'Hand it over politely.', need: [{ re: /\b(here|sure|yes|of course|okay|ok)\b/i, en: 'Say "Here you are." / "Sure."' }] },
-    { say: () => 'Do you have any bags to check in?', min: 3, tip: 'How many bags?', need: [{ re: /\b(one|two|1|2|yes|no|bag|bags|suitcase)\b/i, en: 'Say how many bags ("Yes, one bag.")' }] },
-    { say: () => 'Would you like a window seat or an aisle seat?', min: 3, tip: 'Choose one, politely.', need: [{ re: /\b(window|aisle)\b/i, en: 'Choose "window" or "aisle".' }, { re: /\b(please|thank)/i, en: 'Add "please".' }] },
-    { say: () => 'Here is your boarding pass. Your gate is B12, and boarding starts at 2:30 pm. Have a nice flight!', listen: true,
+    { say: () => 'Good afternoon! Where are you flying to today?', min: 3, tip: 'Say your destination.', simple: 'Where is your flight going?', ar: 'رحلتك لوين؟', starter: "I'm flying to Manchester.", need: [{ re: /manchester/i, en: 'Say "Manchester".' }, { re: /\b(i am|i'm|flying|going|to)\b/i, en: 'Use a full sentence: "I\'m flying to Manchester."' }] },
+    { say: () => 'Can I see your passport, please?', min: 2, tip: 'Hand it over politely.', simple: 'She wants your passport. Give it to her.', ar: 'تبي جوازك. {عطها|عطيها} إياه.', starter: 'Sure, here you are.', need: [{ re: /\b(here|sure|yes|of course|okay|ok)\b/i, en: 'Say "Here you are." / "Sure."' }] },
+    { say: () => 'Do you have any bags to check in?', min: 3, tip: 'How many bags?', simple: 'Do you have a suitcase to put on the plane?', ar: 'عندك شنطة تشحنها؟', starter: 'Yes, I have one bag.', need: [{ re: /\b(one|two|1|2|yes|no|bag|bags|suitcase)\b/i, en: 'Say how many bags ("Yes, one bag.")' }] },
+    { say: () => 'Would you like a window seat or an aisle seat?', min: 3, tip: 'Choose one, politely.', simple: 'Do you want a seat next to the window, or next to the walkway?', ar: 'تبي مقعد جنب الشباك ولا جنب الممر؟', starter: 'A window seat, please.', need: [{ re: /\b(window|aisle)\b/i, en: 'Choose "window" or "aisle".' }, { re: /\b(please|thank)/i, en: 'Add "please".' }] },
+    { say: () => 'Here is your boarding pass. Your gate is B12, and boarding starts at 2:30 pm. Have a nice flight!', listen: true, simple: 'Listen for your gate (letter + number) and the boarding time.', ar: 'انتبه لرقم البوابة (حرف + رقم) ووقت الصعود للطيارة.',
       notes: { title: 'Boarding notes', fields: [{ l: 'Gate', a: ['b12'] }, { l: 'Boarding time', a: ['230', '1430', '2:30'] }] } },
   ], end: () => 'Enjoy your flight!' },
 };
@@ -234,7 +234,7 @@ const Scene = {
   turn() {
     const S = Game.state, t = this.def.turns[this.i];
     if (!t) return this.finish();
-    const text = t.say(S); this.cur = { t, text, tries: 0 };
+    const text = t.say(S); this.cur = { t, text, tries: 0 }; Help.reset();
     this.say(text);
     $('sc-body').innerHTML = `
       <div class="bubble"><div class="from">${esc(PEOPLE[this.def.who].name.toUpperCase())}</div><span id="sc-text" class="blur">${esc(text)}</span></div>
@@ -277,7 +277,7 @@ const Scene = {
     };
   },
   answer(text, conf, spoken) {
-    const t = this.cur.t, r = scoreAnswer(text, t, conf); this.cur.tries++;
+    const t = this.cur.t, r = scoreAnswer(text, t, conf); this.cur.tries++; if (this.cur.helped) r.score = Math.min(r.score, 80);
     $('sc-tr').textContent = '“' + text + '”';
     if (spoken) Life.skill('speak', r.score); else Life.skill('write', Math.round(r.score * 0.8));
     r.missing.forEach(m => Game.mistake('speak:' + m.slice(0, 26)));
@@ -305,6 +305,7 @@ const Phone = {
   open(view = 'home', arg) { $('phone').hidden = false; Game.pause = true; SFX.open(); this.show(view, arg); },
   close() { $('phone').hidden = true; Game.pause = false; Game.save(); Game.updateHUD(); },
   show(view, arg) {
+    this.view = view; this.arg = arg; Help.reset();
     const L = Life.L; $('ph-time').textContent = clockStr(L.min).replace(/ (am|pm)/, '');
     const scr = $('ph-screen'); scr.scrollTop = 0;
     if (view === 'home') {
@@ -378,11 +379,12 @@ const Phone = {
       if (ta.value.trim().length < 2) return;
       const r = run();
       if (r.score < 50 && !s._warned) { s._warned = true; show(r); SFX.bad(); Game.toast('Your message may not be clear. Fix it, or press Send again.'); return; }
-      s._warned = false; Life.skill('write', r.score); r.mistakes.forEach(x => Game.mistake('write:' + x)); if (r.score >= 70) Game.achieve('writer', true);
+      s._warned = false; if (s._helped) r.score = Math.min(r.score, 75); Life.skill('write', r.score); r.mistakes.forEach(x => Game.mistake('write:' + x)); if (r.score >= 70) Game.achieve('writer', true);
       SFX.ok(); onSend(ta.value.trim());
     };
   },
   compose(m, s) {
+    this.view = 'compose'; Help.reset();
     const scr = $('ph-screen');
     scr.innerHTML = `<button class="ph-back" id="ph-back">‹ Back</button><h3>Re: ${esc(m.subject)}</h3><div class="note">To: ${esc(m.from)}</div>` + this.composer(s.chips(Game.state));
     $('ph-back').onclick = () => this.show('mail');

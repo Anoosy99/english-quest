@@ -303,6 +303,7 @@ const Game = {
         extra.push({ y: car.y, d: () => drawCarTop(c, car.x, car.y, car.dir, this.state.car.col) });
       }
       World.draw(c, this.cam, time, play && !p.inCar ? p : null, play ? this.marks() : [], extra);
+      if (play) Help.drawArrow(c, this.cam, time);
     }
     // warm late-afternoon tint
     c.fillStyle = 'rgba(255,170,90,.06)'; c.fillRect(0, 0, this.vw, this.vh);
@@ -317,6 +318,7 @@ const Game = {
       if (map[e.code]) { this.keys[map[e.code]] = true; e.preventDefault(); }
       if (['Space', 'Enter', 'KeyE'].includes(e.code)) { e.preventDefault(); this.action(); }
       if (e.code === 'Escape') { if (!$('dash').hidden) this.closeDash(); else if (!$('phone').hidden) Phone.close(); }
+      if (e.code === 'KeyH' && this.mode === 'play') Help.open();
       if (e.code === 'KeyM' && this.mode === 'play' && $('dialog').hidden && $('scene').hidden) $('phone').hidden ? Phone.open() : Phone.close();
       if (e.code === 'KeyP' && this.mode === 'play' && $('dialog').hidden && $('scene').hidden) $('dash').hidden ? this.openDash() : this.closeDash();
     });
@@ -341,6 +343,7 @@ const Game = {
     $('btn-sound').onclick = () => { SFX.init(); SFX.toggle(); this.updateHUD(); };
     $('btn-dash').onclick = () => this.openDash();
     $('dash-close').onclick = () => this.closeDash();
+    ['btn-help', 'ph-help', 'sc-help'].forEach(id => $(id).onclick = e => { e.stopPropagation(); Help.open(); });
     $('btn-phone').onclick = () => Phone.open(); $('ph-close').onclick = () => Phone.close(); $('ph-home').onclick = () => Phone.show('home');
     addEventListener('beforeunload', () => this.save());
     setInterval(() => this.mode === 'play' && this.save(), 10000);
