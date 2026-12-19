@@ -116,18 +116,18 @@ const Game = {
   talk(n) {
     this.achieve('first_words', true);
     const S = this.state, q = S.questStep;
-    if (n.id === 'noura') {
+    if (n.id === 'anas') {
       if (q === 0) return this.dialog([
-        { who: 'Noura', en: `Hey ${S.name}! Welcome to the village.`, ar: `هلا ${S.name}! أهلاً فيك في القرية.` },
-        { who: 'Noura', en: 'People here speak English. It\'s the key to everything!', ar: 'الناس هنا يتكلمون إنجليزي. هو المفتاح لكل شي!' },
-        { who: 'Noura', en: 'Can you do me a favour? Go to the café and order for me.', ar: 'تقدر تسوي لي خدمة؟ روح المقهى واطلب لي.' },
-        { who: 'Noura', en: 'I will send you a voice message with my order. The café is east. Go!', ar: 'بأرسل لك رسالة صوتية فيها طلبي. المقهى جهة الشرق. يلا!' },
+        { who: 'Anas', en: `Hey ${S.name}! Welcome to the village.`, ar: `هلا ${S.name}! أهلاً فيك في القرية.` },
+        { who: 'Anas', en: 'People here speak English. It\'s the key to everything!', ar: 'الناس هنا يتكلمون إنجليزي. هو المفتاح لكل شي!' },
+        { who: 'Anas', en: 'Can you do me a favour? Go to the café and order for me.', ar: 'تقدر تسوي لي خدمة؟ روح المقهى واطلب لي.' },
+        { who: 'Anas', en: 'I will send you a voice message with my order. The café is east. Go!', ar: 'بأرسل لك رسالة صوتية فيها طلبي. المقهى جهة الشرق. يلا!' },
       ], () => { S.questStep = 1; this.save(); this.updateHUD(); SFX.ok(); });
-      if (q === 1) return this.dialog([{ who: 'Noura', en: 'The café is east, on the main road. Talk to Abu Saad!', ar: 'المقهى شرق، على الطريق الرئيسي. كلّم أبو سعد!' }]);
-      return this.dialog([{ who: 'Noura', en: 'You were amazing at the café. Want to practise again? Abu Saad is always there.', ar: 'كنت رهيب في المقهى. تبي تتدرب مرة ثانية؟ أبو سعد دايم موجود.' }]);
+      if (q === 1) return this.dialog([{ who: 'Anas', en: 'The café is east, on the main road. Talk to Abu Saad!', ar: 'المقهى شرق، على الطريق الرئيسي. كلّم أبو سعد!' }]);
+      return this.dialog([{ who: 'Anas', en: 'You were amazing at the café. Want to practise again? Abu Saad is always there.', ar: 'كنت رهيب في المقهى. تبي تتدرب مرة ثانية؟ أبو سعد دايم موجود.' }]);
     }
     if (n.id === 'abusaad') {
-      if (q === 0) return this.dialog([{ who: 'Abu Saad', en: 'Hello, young one! The café is busy. Come back later.', ar: 'هلا يا ولدي! المقهى زحمة، تعال بعدين.' }, { who: 'Abu Saad', en: 'Maybe your friend Noura needs you?', ar: 'يمكن صديقتك نورة تحتاجك؟' }]);
+      if (q === 0) return this.dialog([{ who: 'Abu Saad', en: 'Hello, young one! The café is busy. Come back later.', ar: 'هلا يا ولدي! المقهى زحمة، تعال بعدين.' }, { who: 'Abu Saad', en: 'Maybe your friend Anas needs you?', ar: 'يمكن صديقك أنس يحتاجك؟' }]);
       return this.dialog([{ who: 'Abu Saad', en: 'Welcome to my café! Ready to order in English?', ar: 'أهلاً في مقهاي! جاهز تطلب بالإنجليزي؟' }], () => Mission.open());
     }
     if (n.id === 'guard') {
@@ -277,7 +277,7 @@ const Game = {
   },
   marks() {
     const q = this.state ? this.state.questStep : -1;
-    return q === 0 ? ['noura'] : q === 1 ? ['abusaad'] : q >= 3 ? ['guard'] : [];
+    return q === 0 ? ['anas'] : q === 1 ? ['abusaad'] : q >= 3 ? ['guard'] : [];
   },
   frame(time) {
     const dt = Math.min(0.05, (time - (this.lt || time)) / 1000); this.lt = time;
@@ -318,7 +318,7 @@ const Game = {
       b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
     });
     $('dialog').onclick = e => { if (e.target.closest('#dlg-say')) return; this.advance(); };
-    $('dlg-say').onclick = () => { if (this.cur) Voice.say(this.cur.en, { kind: this.cur.voice || (/noura|um khalid/i.test(this.cur.who) ? 'f' : 'm'), rate: 0.9 }); };
+    $('dlg-say').onclick = () => { if (this.cur) Voice.say(this.cur.en, { kind: this.cur.voice || (/um khalid/i.test(this.cur.who) ? 'f' : 'm'), rate: 0.9 }); };
     $('btn-new').onclick = () => { SFX.init(); $('screen-title').hidden = true; Intro.start(() => this.startCreate()); };
     $('btn-skip').onclick = () => Intro.finish();
     $('btn-continue').onclick = () => { SFX.init(); this.begin(this.load()); };

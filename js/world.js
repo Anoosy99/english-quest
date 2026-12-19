@@ -31,7 +31,7 @@ const World = {
       { x: 26, y: 15, id: 'menu', en: 'CAFÉ MENU outside: Karak 3, Coffee 5, Juice 8. Open 7 am to 11 pm.', ar: 'منيو المقهى برا: كرك ٣، قهوة ٥، عصير ٨. مفتوح من ٧ الصبح إلى ١١ بالليل.' },
     ];
     this.npcs = [
-      { id: 'noura', name: 'Noura', x: 17 * T + 8, y: 15 * T + 6, dir: 0, look: { skin: 1, outfit: '#7b4fc8', head: 'hijab', headColor: '#2b2b55' } },
+      { id: 'anas', name: 'Anas', x: 17 * T + 8, y: 15 * T + 6, dir: 0, look: { skin: 2, outfit: '#3b6fd8', head: 'cap', headColor: '#2f2f38' } },
       { id: 'abusaad', name: 'Abu Saad', x: 31 * T + 8, y: 15 * T + 2, dir: 0, look: { skin: 2, outfit: '#f4f1ea', head: 'shemagh', headColor: '#d23a3a' } },
       { id: 'guard', name: 'Guard Majed', x: 44 * T + 6, y: 15 * T + 10, dir: 2, look: { skin: 2, outfit: '#5b6b3a', head: 'cap', headColor: '#3d4a26' } },
       { id: 'saleh', name: 'Grandpa Saleh', x: 32 * T + 10, y: 23 * T + 8, dir: 2, look: { skin: 1, outfit: '#c9b48a', head: 'ghutra', headColor: '#f4f1ea' } },

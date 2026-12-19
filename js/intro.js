@@ -6,7 +6,7 @@ const Intro = {
     { who: 'Uncle Fahad', voice: 'm', en: 'We are almost there! You will love the village.', ar: 'قربنا نوصل! بتحب القرية.' },
     { who: 'Uncle Fahad', voice: 'm', en: 'People there speak English. Everyone. The shop, the café, even the guard!', ar: 'الناس هناك يتكلمون إنجليزي. الكل: الدكان، المقهى، حتى الحارس!' },
     { who: 'Uncle Fahad', voice: 'm', en: 'Don\'t worry. Talk to people, and you will learn fast.', ar: 'لا تشيل هم. كلّم الناس وبتتعلم بسرعة.' },
-    { who: 'Phone', voice: 'f', en: 'New message from Noura: "Hi! Are you here yet? Come and find me!"', ar: 'رسالة جديدة من نورة: "هلا! وصلت؟ تعال دوّرني!"' },
+    { who: 'Phone', voice: 'm', en: 'New message from Anas: "Hi! Are you here yet? Come and find me!"', ar: 'رسالة جديدة من أنس: "هلا! وصلت؟ تعال دوّرني!"' },
     { who: 'Uncle Fahad', voice: 'm', en: 'Look! There it is. Welcome to the village!', ar: 'شوف! هذي هي. أهلاً بك في القرية!' },
   ],
   start(cb) {

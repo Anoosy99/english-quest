@@ -23,18 +23,18 @@ const Mission = {
   // ---------- 1. LISTEN ----------
   listen() {
     const o = this.m.order, cart = this.m.cart || (this.m.cart = {});
-    const msg = `Hi, it's Noura! I'm a bit late. Please order for me: ${orderPhrase(o)}. Thank you!`;
+    const msg = `Hi, it's Anas! I'm a bit late. Please order for me: ${orderPhrase(o)}. Thank you!`;
     this.body.innerHTML = `
       <span class="tag t-listen">LISTEN</span>
-      <div class="m-title">A voice message from Noura</div>
-      <p class="m-text">Listen to Noura. Put her order on the tray.</p>
-      ${this.ar('نورة أرسلت رسالة صوتية. اسمعها وحط طلبها في الصينية: كم وايش.')}
+      <div class="m-title">A voice message from Anas</div>
+      <p class="m-text">Listen to Anas. Put his order on the tray.</p>
+      ${this.ar('أنس أرسل رسالة صوتية. اسمعها وحط طلبه في الصينية: كم وايش.')}
       <div class="row"><button class="btn primary" id="l-play">▶ Play message</button><button class="btn" id="l-slow">▶ Slow</button><span id="l-count" class="note"></span></div>
       <div class="items" id="l-items"></div>
       <div class="row"><button class="btn primary" id="l-check">Check tray</button><span id="l-res"></span></div>
       <div id="l-script" class="note"></div>`;
     const count = () => { document.getElementById('l-count').textContent = `Played: ${this.m.plays}`; };
-    const play = rate => { this.m.plays++; count(); if (!Voice.say(msg, { kind: 'f', rate, pitch: 1.1 })) document.getElementById('l-script').textContent = 'Your browser has no voice. Message: ' + msg; };
+    const play = rate => { this.m.plays++; count(); if (!Voice.say(msg, { kind: 'm', rate, pitch: 1.0 })) document.getElementById('l-script').textContent = 'Your browser has no voice. Message: ' + msg; };
     document.getElementById('l-play').onclick = () => play(0.92);
     document.getElementById('l-slow').onclick = () => play(0.65);
     count();
@@ -72,7 +72,7 @@ const Mission = {
     const lines = Object.keys(MENU).map(k => `<div class="line"><span>${MENU[k].en}</span><span>${MENU[k].price} SAR</span></div>`).join('');
     const qs = [
       { id: 'q1', q: `How much is one ${MENU[o.food].one.replace(/^(plate|piece) of /, '$1 of ')}?`, a: unitPrice(o.food) },
-      { id: 'q2', q: `How much do you pay for Noura's order? (${orderPhrase(o)})`, a: orderTotal(o) },
+      { id: 'q2', q: `How much do you pay for Anas's order? (${orderPhrase(o)})`, a: orderTotal(o) },
       { id: 'q3', q: 'What time does the café close?', a: 11, alt: 23 },
     ];
     this.body.innerHTML = `
@@ -169,12 +169,12 @@ const Mission = {
     const o = this.m.order;
     this.body.innerHTML = `
       <span class="tag t-write">WRITE</span>
-      <div class="m-title">Reply to Noura</div>
-      <div class="bubble"><div class="from">NOURA</div>Thanks!! I'm almost there. Where are you sitting? And what did you get for me?</div>
+      <div class="m-title">Reply to Anas</div>
+      <div class="bubble"><div class="from">ANAS</div>Thanks!! I'm almost there. Where are you sitting? And what did you get for me?</div>
       <p class="m-text">Write a reply. Answer both questions.</p>
-      ${this.ar('اكتب ردّ: وين جالس؟ وايش طلبت لها؟ جملتين على الأقل.')}
+      ${this.ar('اكتب ردّ: وين جالس؟ وايش طلبت له؟ جملتين على الأقل.')}
       <div class="chips-help">${['I am sitting', 'near the window', 'next to the door', 'outside', 'I ordered', 'for you', 'See you soon!'].map(c => `<button class="chip" data-c="${c}">${c}</button>`).join('')}</div>
-      <textarea id="w-text" placeholder="Hi Noura! ..." spellcheck="false" dir="ltr">${this.m.draft || ''}</textarea>
+      <textarea id="w-text" placeholder="Hi Anas! ..." spellcheck="false" dir="ltr">${this.m.draft || ''}</textarea>
       <div class="row"><button class="btn primary" id="w-check">Check my message</button><span id="w-res"></span></div>
       <ul class="fb" id="w-fb"></ul>
       <div class="row" id="w-actions"></div>
@@ -195,7 +195,7 @@ const Mission = {
       r.score >= 70 ? SFX.ok() : SFX.bad();
       const a = document.getElementById('w-actions');
       if (r.score >= 70 || tries >= 3) {
-        a.innerHTML = `<button class="btn primary" id="w-send">Send to Noura ▶</button>${r.score < 90 ? ' <span class="note">or fix it and check again</span>' : ''}`;
+        a.innerHTML = `<button class="btn primary" id="w-send">Send to Anas ▶</button>${r.score < 90 ? ' <span class="note">or fix it and check again</span>' : ''}`;
         document.getElementById('w-send').onclick = () => { Game.achieve('writer', r.score >= 70); Game.learn(['sitting', 'near', 'next to', 'ordered']); this.next(); };
       } else a.innerHTML = '<span class="note">Fix the ✗ points and check again.</span>';
     };
@@ -219,12 +219,12 @@ const Mission = {
     const cell = k => `<div><span class="tag t-${k}" style="margin:0">${t(k)}</span><b>${sc[k] ?? '—'}</b></div>`;
     this.body.innerHTML = `
       <div class="m-title">Mission complete: The First Order</div>
-      <p class="m-text">Noura arrives and finds her ${MENU[this.m.order.drink].one} waiting. "Wow, you did it all in English!"</p>
+      <p class="m-text">Anas arrives and finds his ${MENU[this.m.order.drink].one} waiting. "Wow, you did it all in English!"</p>
       <div class="big-score">${['listen', 'read', 'speak', 'write'].map(cell).join('')}</div>
       <p class="m-text">+${gainXP} XP &nbsp; +${gainDates} dates</p>
       ${this.ar('خلصت المهمة! درجاتك في المهارات الأربع تنحفظ في ملفك. الإكس بي للعبة، والدرجات لمستواك الحقيقي في الإنجليزي.')}
       <div class="row"><button class="btn primary" id="d-ok">Back to the village</button><button class="btn" id="d-again">Play again (new order)</button></div>`;
-    document.getElementById('d-ok').onclick = () => { this.close(); Game.dialog([{ who: 'Noura', en: 'Thank you! Now show the guard at the east gate how good your English is.', ar: 'شكراً! الحين روح ورّ الحارس عند البوابة الشرقية مستواك.' }]); S.questStep = Math.max(S.questStep, 3); Game.updateHUD(); };
+    document.getElementById('d-ok').onclick = () => { this.close(); Game.dialog([{ who: 'Anas', en: 'Thank you! Now show the guard at the east gate how good your English is.', ar: 'شكراً! الحين روح ورّ الحارس عند البوابة الشرقية مستواك.' }]); S.questStep = Math.max(S.questStep, 3); Game.updateHUD(); };
     document.getElementById('d-again').onclick = () => { S.m1 = null; this.open(); };
   },
 };

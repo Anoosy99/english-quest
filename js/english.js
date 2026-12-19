@@ -60,7 +60,7 @@ sit sitting sat seat seated stand standing wait waiting come coming came go goin
 is are near next to by at in on inside outside under behind front of with for from up down left right corner table tables window windows door doors chair chairs wall garden cafe café shop counter area room outside table
 one two three four five six seven eight nine ten first second last a lot lots some many much more little big small nice good great hot cold sweet tasty delicious
 karak tea teas chai coffee coffees arabic juice juices orange samosa samosas sambosa luqaimat plate plates cake cakes piece pieces chocolate cup cups glass water food drink drinks
-noura abu saad sara you're where what when who how why which today now soon later minute minutes already almost just still
+anas noura abu saad sara you're where what when who how why which today now soon later minute minutes already almost just still
 your yours friend friends name time do does did done will would could should make made pay paid price riyals riyal sar money free half
 new old my place spot seat sun shade fan music people busy quiet happy see you soon here's lol haha omg pls thx u ur`.split(/\s+/));
 
@@ -94,10 +94,10 @@ function checkWriting(text, o) {
   const itemW = k => MENU[k].words.some(w => lower.includes(' ' + w) || lower.includes(w + ' '));
   const what = itemW(o.drink) && itemW(o.food), whatHalf = itemW(o.drink) || itemW(o.food);
   if (where) { content += 20; fb.push({ c: 'ok', en: 'You said where you are sitting.', ar: 'قلت وين جالس.' }); }
-  else { fb.push({ c: 'no', en: 'Tell Noura where you are: "I am sitting near the window."', ar: 'قول لنورة وين جالس: I am sitting near the window.' }); mistakes.push('where'); }
-  if (what) { content += 20; fb.push({ c: 'ok', en: 'You told her what you ordered.', ar: 'قلت لها ايش طلبت.' }); }
+  else { fb.push({ c: 'no', en: 'Tell Anas where you are: "I am sitting near the window."', ar: 'قول لأنس وين جالس: I am sitting near the window.' }); mistakes.push('where'); }
+  if (what) { content += 20; fb.push({ c: 'ok', en: 'You told him what you ordered.', ar: 'قلت له ايش طلبت.' }); }
   else if (whatHalf) { content += 10; fb.push({ c: 'no', en: `Say both things: ${orderPhrase(o)}.`, ar: 'اذكر المشروب والأكل الاثنين.' }); }
-  else { fb.push({ c: 'no', en: `Tell her the order: "I ordered ${orderPhrase(o)} for you."`, ar: 'قول لها وش طلبت لها.' }); mistakes.push('what'); }
+  else { fb.push({ c: 'no', en: `Tell him the order: "I ordered ${orderPhrase(o)} for you."`, ar: 'قول له وش طلبت له.' }); mistakes.push('what'); }
   // form
   if (sentences.length >= 2) { form += 10; } else fb.push({ c: 'no', en: 'Write at least two sentences.', ar: 'اكتب جملتين على الأقل.' });
   const capsBad = sentences.filter(s => /^[a-z]/.test(s));
