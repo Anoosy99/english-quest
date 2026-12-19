@@ -61,7 +61,7 @@ const Game = {
     $('dlg-choices').innerHTML = (L.choices || []).map((c, i) => `<button class="btn small" data-i="${i}">${esc(c.en)}</button>`).join('');
     $('dlg-choices').querySelectorAll('button').forEach(b => b.onclick = e => { e.stopPropagation(); const c = L.choices[+b.dataset.i]; this.dq = []; this.dcb = null; $('dialog').hidden = true; Voice.stop(); this.pause = false; SFX.blip(); c.fn(); });
     this.cur = L; $('dlg-who').textContent = L.who; $('dlg-ar').textContent = (!this.state || this.state.arHelp) ? ga(L.ar || '') : '';
-    if (L.voice) Voice.say(L.en.replace(/^New message from \w+: /, ''), { kind: L.voice, rate: 0.92, pitch: L.voice === 'm' ? 0.85 : 1.05 });
+    if (L.voice) Voice.say(L.en.replace(/^New message from \w+: /, ''), { kind: L.voice, who: L.who });
     const en = $('dlg-en'); en.textContent = ''; let i = 0; clearInterval(this.typing);
     this.typing = setInterval(() => { en.textContent = L.en.slice(0, ++i); if (i % 2) SFX.blip(); if (i >= L.en.length) { clearInterval(this.typing); this.typing = null; } }, 22);
   },
@@ -331,7 +331,7 @@ const Game = {
       b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
     });
     $('dialog').onclick = e => { if (e.target.closest('#dlg-say')) return; this.advance(); };
-    $('dlg-say').onclick = () => { if (this.cur) Voice.say(this.cur.en, { kind: this.cur.voice || (/um khalid/i.test(this.cur.who) ? 'f' : 'm'), rate: 0.9 }); };
+    $('dlg-say').onclick = () => { if (this.cur) Voice.say(this.cur.voice ? this.cur.en.replace(/^New message from \w+: /, '') : this.cur.en, { kind: this.cur.voice || 'm', who: this.cur.who }); };
     $('btn-new').onclick = () => { SFX.init(); $('screen-title').hidden = true; Intro.start(() => this.startCreate()); };
     $('btn-skip').onclick = () => Intro.finish();
     $('btn-continue').onclick = () => { SFX.init(); this.begin(this.load()); };

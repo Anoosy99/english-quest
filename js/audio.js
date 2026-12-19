@@ -78,15 +78,22 @@ const Voice = {
     return v.slice().sort((a, b) => this.rank(b, kind) - this.rank(a, kind))[0];
   },
   list() { return this.voices.filter(x => !this.BAD.test(x.name)); },
-  say(text, { kind = 'f', rate = 0.95, onend } = {}) {
+  clips: {}, audio: null,
+  say(text, { kind = 'f', rate = 0.95, onend, who = '' } = {}) {
+    const clip = this.clips[who + '|' + text];
+    if (clip) { // pre-recorded natural voice
+      this.stop(); const a = this.audio = new Audio('audio/' + clip); a.playbackRate = rate < 0.8 ? 0.8 : 1;
+      if (onend) a.onended = onend; a.play().catch(() => { }); return true;
+    }
     if (!window.speechSynthesis) { onend && onend(); return false; }
-    speechSynthesis.cancel();
+    this.stop();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-GB'; u.rate = rate; u.pitch = 1;
     const v = this.pick(kind); if (v) { u.voice = v; u.lang = v.lang; }
     if (onend) u.onend = onend;
     speechSynthesis.speak(u); return true;
   },
-  stop() { window.speechSynthesis && speechSynthesis.cancel(); },
+  stop() { window.speechSynthesis && speechSynthesis.cancel(); if (this.audio) { this.audio.pause(); this.audio = null; } },
 };
 if (window.speechSynthesis) { Voice.load(); speechSynthesis.onvoiceschanged = () => Voice.load(); }
+fetch('audio/manifest.json').then(r => r.json()).then(m => { Voice.clips = m; }).catch(() => { });

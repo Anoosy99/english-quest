@@ -72,7 +72,7 @@ const STORIES = {
 // ---------- spoken scenes ----------
 const SCENES = {
   interview: { who: 'lina', intro: 'You sit down in a small meeting room on the 3rd floor.', turns: [
-    { say: S => `Good morning, ${S.name}! Thank you for coming. Please, tell me a little about yourself.`, min: 12, tip: 'Your name, where you are from, what you studied.',
+    { say: () => 'Good morning! Thank you for coming. Please, tell me a little about yourself.', min: 12, tip: 'Your name, where you are from, what you studied.',
       need: [{ re: /\b(my name|i am|i'm)\b/i, en: 'Say who you are ("My name is…")' }, { re: /\b(study|studied|graduated|graduate|degree|university|college|major)\b/i, en: 'Say what you studied.' }, { re: /\b(from|live|born)\b/i, en: 'Say where you are from.' }] },
     { say: S => `Nice. Why do you want to work at ${COMPANIES[S.life.try % 3]}?`, min: 9, tip: 'Start with "Because…".',
       need: [{ re: /\bbecause\b/i, en: 'Give a reason with "because".' }, { re: /\b(learn|grow|experience|career|team|company|interested|love|like|good|skills)\b/i, en: 'Say what you like about the job or company.' }] },
@@ -81,7 +81,7 @@ const SCENES = {
     { say: () => 'Let me tell you about the job. We work from Sunday to Thursday, from 8 am to 4 pm. The salary is seven thousand riyals a month.', listen: true,
       notes: { title: 'Your notes', fields: [{ l: 'Work days: from', a: ['sunday'] }, { l: 'Finish time', num: [4, 16, 400] }, { l: 'Salary (SAR)', num: [7000, 7] }] } },
     { say: () => 'Do you have any questions for me?', min: 4, tip: 'Ask something: "When can I start?"', need: [QUESTION] },
-  ], end: S => `Thank you, ${S.name}. We will email you tomorrow morning.` },
+  ], end: () => 'Thank you very much. We will email you tomorrow morning.' },
   lecture: { who: 'hassan', intro: 'Room 12 is full. Dr. Hassan smiles and points at you.', turns: [
     { say: () => 'Good morning, everyone. Let\'s start with you. Please introduce yourself: your name, where you are from, what you study, and one hobby.', min: 14, tip: 'Name, city, major, hobby.',
       need: [{ re: /\b(my name|i am|i'm)\b/i, en: 'Say your name.' }, { re: /\b(from|live)\b/i, en: 'Say where you are from.' }, { re: /\b(study|studying|major|student|business|engineering|medicine|computer|law|design)\b/i, en: 'Say what you study.' }, { re: /\b(hobby|like|love|enjoy|play|playing|watch|read|reading|gaming|football|gym)\b/i, en: 'Say a hobby ("I like…").' }] },
@@ -230,7 +230,7 @@ const Scene = {
     $('sc-body').innerHTML = `<p class="m-text">${esc(this.def.intro)}</p><button class="btn primary" id="sc-begin">Start ▶</button>`;
     $('sc-begin').onclick = () => this.turn();
   },
-  say(text) { Voice.say(text, { kind: PEOPLE[this.def.who].look.gender === 'f' ? 'f' : 'm', rate: 0.92, pitch: PEOPLE[this.def.who].look.gender === 'f' ? 1.05 : 0.85 }); },
+  say(text) { Voice.say(text, { who: this.def.who, kind: PEOPLE[this.def.who].look.gender === 'f' ? 'f' : 'm', rate: 0.92, pitch: PEOPLE[this.def.who].look.gender === 'f' ? 1.05 : 0.85 }); },
   turn() {
     const S = Game.state, t = this.def.turns[this.i];
     if (!t) return this.finish();
