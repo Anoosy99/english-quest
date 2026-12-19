@@ -1,0 +1,24 @@
+# English Quest (working title)
+
+Browser game where English is the tool you use to play. Saudi pixel village, A1 level.
+Prototype: one playable village + one mission that uses all four skills.
+
+## Run
+```
+python -m http.server 5610 --bind 127.0.0.1
+```
+Open http://127.0.0.1:5610 in Chrome or Edge (needed for the microphone step).
+
+## What's in v0.1
+- Title screen, character creator (skin, thobe/outfit, shemagh/ghutra/cap/hijab/hair)
+- Walkable A1 Village: home, café, school (locked), souq stalls, well, Town gate; 5 NPCs
+- Mission 1 "The First Order" at the café (random order each time):
+  Listen (voice message → build the tray), Read (menu + special offer, typed answers),
+  Speak (mic, scored on being understood, not accent), Write (reply to Noura, rule-based feedback)
+- Profile: English skills kept apart from game XP; mistakes remembered; words with spaced review
+- Town gate needs all four skills ≥ 60 (XP alone does not open it)
+- Arabic/English UI with RTL, Arabic help lines (can turn off), chiptune music + SFX
+- Saves in the browser (localStorage). No backend, no accounts yet.
+
+## Not yet
+AI writing/speaking evaluation, NPC free conversation, placement test, accounts, A2 Town.

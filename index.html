@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1b1430">
+<title>English Quest (working title)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" hidden>
+    <div class="hud-left">
+      <canvas id="hud-avatar" width="16" height="16"></canvas>
+      <div>
+        <div class="hud-name" id="hud-name">Player</div>
+        <div class="hud-lv"><span data-t="lv">LV</span> <b id="hud-level">1</b>
+          <div class="bar"><i id="hud-xp"></i></div></div>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="coins"><span class="date-ico"></span><b id="hud-dates">0</b></div>
+      <button class="btn small" id="btn-dash" data-t="profile">Profile</button>
+      <button class="btn small" id="btn-lang">عربي</button>
+      <button class="btn small icon" id="btn-sound" aria-label="Sound">♪</button>
+    </div>
+    <div id="quest"><span class="quest-tag" data-t="quest">QUEST</span> <span id="quest-text"></span></div>
+  </div>
+
+  <!-- Title -->
+  <div id="screen-title" class="screen">
+    <div class="title-box">
+      <div class="logo">ENGLISH<br>QUEST</div>
+      <div class="wip" data-t="working">working title</div>
+      <p class="tagline" data-t="tagline"></p>
+      <div class="title-btns">
+        <button class="btn big" id="btn-continue" data-t="continue" hidden>Continue</button>
+        <button class="btn big" id="btn-new" data-t="newGame">New game</button>
+        <button class="btn" id="btn-lang-title">عربي</button>
+      </div>
+      <div class="press" data-t="hintKeys"></div>
+    </div>
+  </div>
+
+  <!-- Character creation -->
+  <div id="screen-create" class="screen" hidden>
+    <div class="panel create">
+      <h2 data-t="create">Create your character</h2>
+      <div class="create-grid">
+        <canvas id="create-preview" width="96" height="112"></canvas>
+        <div class="create-opts">
+          <label><span data-t="name">Your name</span>
+            <input id="in-name" maxlength="12" autocomplete="off" spellcheck="false"></label>
+          <div class="opt"><span data-t="skin">Skin</span><div class="swatches" id="sw-skin"></div></div>
+          <div class="opt"><span data-t="outfit">Outfit</span><div class="swatches" id="sw-outfit"></div></div>
+          <div class="opt"><span data-t="head">Head</span><div class="chips" id="sw-head"></div></div>
+          <div class="opt"><span data-t="headColor">Colour</span><div class="swatches" id="sw-headc"></div></div>
+        </div>
+      </div>
+      <button class="btn big" id="btn-go" data-t="go">Start adventure</button>
+    </div>
+  </div>
+
+  <!-- Dialog -->
+  <div id="dialog" hidden>
+    <div class="dlg-who" id="dlg-who"></div>
+    <div class="dlg-en" id="dlg-en" dir="ltr"></div>
+    <div class="dlg-ar" id="dlg-ar" dir="rtl"></div>
+    <div class="dlg-row">
+      <button class="btn small" id="dlg-say" aria-label="Listen">▶ <span data-t="hear">Hear it</span></button>
+      <span class="dlg-next">▼</span>
+    </div>
+  </div>
+
+  <!-- Mission panel -->
+  <div id="mission" hidden>
+    <div class="panel mission">
+      <div class="m-head">
+        <div class="m-steps" id="m-steps"></div>
+        <button class="btn small" id="m-close" data-t="leave">Leave</button>
+      </div>
+      <div id="m-body"></div>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dash" hidden>
+    <div class="panel dash">
+      <div class="m-head"><h2 data-t="profile">Profile</h2><button class="btn small" id="dash-close" data-t="close">Close</button></div>
+      <div id="dash-body"></div>
+    </div>
+  </div>
+
+  <!-- Touch pad -->
+  <div id="pad" hidden>
+    <div class="dpad">
+      <button data-k="up">▲</button><button data-k="left">◀</button><button data-k="right">▶</button><button data-k="down">▼</button>
+    </div>
+    <button class="abtn" data-k="act">A</button>
+  </div>
+
+  <div id="toast"></div>
+</div>
+<script src="js/i18n.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/world.js"></script>
+<script src="js/english.js"></script>
+<script src="js/mission.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
