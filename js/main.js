@@ -174,10 +174,13 @@ const Game = {
           <h3 style="margin-top:12px">${t('settings')}</h3>
           <div class="row"><span>${t('arHelp')}</span><button class="btn small" id="set-ar">${S.arHelp ? t('on') : t('off')}</button>
             <button class="btn small" id="set-reset" style="margin-inline-start:auto">${t('reset')}</button></div>
+          ${Voice.list().length ? ['f', 'm'].map(k => `<div class="row"><span style="min-width:90px">${k === 'f' ? 'Women\'s voice' : 'Men\'s voice'}</span><select id="set-v${k}" class="vsel">${Voice.list().map(v => `<option ${Voice.pick(k) && Voice.pick(k).name === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select><button class="btn small" id="test-v${k}">▶</button></div>`).join('') : ''}
         </div>
       </div>`;
     $('set-ar').onclick = () => { S.arHelp = !S.arHelp; this.save(); this.openDash(); };
     $('set-reset').onclick = () => { if (confirm(t('resetQ'))) { localStorage.removeItem('eq_save'); location.reload(); } };
+    ['f', 'm'].forEach(k => { if (!$('set-v' + k)) return; $('set-v' + k).onchange = e => { localStorage.setItem('eq_voice_' + k, e.target.value); Voice.say('Hello! Nice to meet you.', { kind: k }); };
+      $('test-v' + k).onclick = () => Voice.say(k === 'f' ? 'Good morning! Thank you for coming to the interview.' : 'Welcome, everyone. Let\'s start the class.', { kind: k }); });
     $('dash').hidden = false; this.pause = true; SFX.open();
   },
   closeDash() { $('dash').hidden = true; this.pause = !$('dialog').hidden || !$('phone').hidden || !$('scene').hidden; },

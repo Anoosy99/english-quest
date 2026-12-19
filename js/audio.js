@@ -57,17 +57,32 @@ const SFX = (() => {
 const Voice = {
   voices: [],
   load() { this.voices = speechSynthesis ? speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang)) : []; },
+  // Novelty / robotic voices that ship on Apple devices and old engines: never use them.
+  BAD: /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|fred|good news|hysterical|jester|junior|organ|superstar|trinoids|whisper|wobble|zarvox|ralph|kathy|princess|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|espeak/i,
+  F: /\bfemale\b|samantha|zira|libby|sonia|aria|jenny|karen|serena|moira|tessa|emma|ava|allison|susan|victoria|kate|fiona|michelle|natasha|clara|joanna|salli|kimberly|nicky/i,
+  M: /\bmale\b|daniel|david|guy|ryan|george|alex\b|tom\b|aaron|arthur|oliver|mark\b|thomas|william|christopher|eric|roger|steffan|james|matthew|brian|joey|justin/i,
+  rank(x, kind) {
+    if (this.BAD.test(x.name)) return -99;
+    let s = 0;
+    if (/natural|neural|premium|enhanced|online/i.test(x.name)) s += 6;
+    if (/google/i.test(x.name)) s += 4;
+    if (/en[-_](US|GB)/i.test(x.lang)) s += 2;
+    const isF = this.F.test(x.name) && !/\bmale\b/i.test(x.name.replace(/female/i, '')), isM = this.M.test(x.name.replace(/female/i, ''));
+    if (kind === 'f' ? isF : isM) s += 4; else if (kind === 'f' ? isM : isF) s -= 4;
+    return s;
+  },
   pick(kind) {
     const v = this.voices; if (!v.length) return null;
-    const pref = kind === 'f' ? /female|samantha|zira|libby|sonia|aria|jenny|karen|serena|google uk english female/i
-      : /male|daniel|david|guy|ryan|george|google uk english male|fred/i;
-    return v.find(x => pref.test(x.name) && /GB|US/i.test(x.lang)) || v.find(x => /en-GB/i.test(x.lang)) || v[0];
+    const chosen = localStorage.getItem('eq_voice_' + kind);
+    const c = chosen && v.find(x => x.name === chosen); if (c) return c;
+    return v.slice().sort((a, b) => this.rank(b, kind) - this.rank(a, kind))[0];
   },
-  say(text, { kind = 'f', rate = 0.9, pitch = 1, onend } = {}) {
+  list() { return this.voices.filter(x => !this.BAD.test(x.name)); },
+  say(text, { kind = 'f', rate = 0.95, onend } = {}) {
     if (!window.speechSynthesis) { onend && onend(); return false; }
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-GB'; u.rate = rate; u.pitch = pitch;
+    u.lang = 'en-GB'; u.rate = rate; u.pitch = 1;
     const v = this.pick(kind); if (v) { u.voice = v; u.lang = v.lang; }
     if (onend) u.onend = onend;
     speechSynthesis.speak(u); return true;

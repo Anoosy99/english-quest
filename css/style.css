@@ -224,3 +224,4 @@ textarea{width:100%;min-height:110px;resize:vertical;font-size:18px;line-height:
 #sc-face{width:64px;height:72px;image-rendering:pixelated;background:#cfe0ee;border:3px solid var(--line)}
 .blur{filter:blur(6px);user-select:none}
 .bubble.small{font-size:15px;padding:6px 10px}
+.vsel{font:inherit;font-size:14px;flex:1;min-width:0;padding:4px;border:2px solid var(--line);background:#fffdf6}
