@@ -74,7 +74,7 @@ function suggest(w) { let best = null, bd = 9; DICT.forEach(x => { const d = lev
 
 const GRAMMAR = [
   { re: /\bi am sit\b/i, fix: 'I am sitting', en: '"I am sit" → "I am sitting" (am + verb-ing)', ar: 'بعد am نضيف ing للفعل: I am sitting' },
-  { re: /\bi (sitting|waiting|coming)\b/i, fix: 'I am …ing', en: 'Add "am": "I am sitting"', ar: 'نسيت am: I am sitting' },
+  { re: /\bi (sitting|waiting|coming)\b/i, fix: 'I am …ing', en: 'Add "am": "I am sitting"', ar: '{نسيت|نسيتي} am: I am sitting' },
   { re: /\bi sitting\b/i, fix: '', en: '', ar: '' },
   { re: /\ba (samosas|teas|coffees|juices|cakes|plates)\b/i, en: '"a" is for one thing: "a samosa" or "two samosas"', ar: 'a تستخدم لشي واحد بس: a samosa أو two samosas' },
   { re: /\b(two|three|four|five) (samosa|tea|coffee|juice|cake|plate)\b(?!s)/i, en: 'More than one → add "s": "two samosas"', ar: 'أكثر من واحد نضيف s: two samosas' },
@@ -93,27 +93,27 @@ function checkWriting(text, o) {
   const where = /\b(sit|sitting|sat|seat|near|next to|by the|at the|table|window|door|inside|outside|corner|front|behind)\b/i.test(raw);
   const itemW = k => MENU[k].words.some(w => lower.includes(' ' + w) || lower.includes(w + ' '));
   const what = itemW(o.drink) && itemW(o.food), whatHalf = itemW(o.drink) || itemW(o.food);
-  if (where) { content += 20; fb.push({ c: 'ok', en: 'You said where you are sitting.', ar: 'قلت وين جالس.' }); }
-  else { fb.push({ c: 'no', en: 'Tell Anas where you are: "I am sitting near the window."', ar: 'قول لأنس وين جالس: I am sitting near the window.' }); mistakes.push('where'); }
-  if (what) { content += 20; fb.push({ c: 'ok', en: 'You told him what you ordered.', ar: 'قلت له ايش طلبت.' }); }
-  else if (whatHalf) { content += 10; fb.push({ c: 'no', en: `Say both things: ${orderPhrase(o)}.`, ar: 'اذكر المشروب والأكل الاثنين.' }); }
-  else { fb.push({ c: 'no', en: `Tell him the order: "I ordered ${orderPhrase(o)} for you."`, ar: 'قول له وش طلبت له.' }); mistakes.push('what'); }
+  if (where) { content += 20; fb.push({ c: 'ok', en: 'You said where you are sitting.', ar: '{قلت وين جالس|قلتي وين جالسة}.' }); }
+  else { fb.push({ c: 'no', en: 'Tell Anas where you are: "I am sitting near the window."', ar: '{قول|قولي} لأنس وين {جالس|جالسة}: I am sitting near the window.' }); mistakes.push('where'); }
+  if (what) { content += 20; fb.push({ c: 'ok', en: 'You told him what you ordered.', ar: '{قلت له ايش طلبت|قلتي له ايش طلبتي}.' }); }
+  else if (whatHalf) { content += 10; fb.push({ c: 'no', en: `Say both things: ${orderPhrase(o)}.`, ar: '{اذكر|اذكري} المشروب والأكل الاثنين.' }); }
+  else { fb.push({ c: 'no', en: `Tell him the order: "I ordered ${orderPhrase(o)} for you."`, ar: '{قول له وش طلبت|قولي له وش طلبتي} له.' }); mistakes.push('what'); }
   // form
-  if (sentences.length >= 2) { form += 10; } else fb.push({ c: 'no', en: 'Write at least two sentences.', ar: 'اكتب جملتين على الأقل.' });
+  if (sentences.length >= 2) { form += 10; } else fb.push({ c: 'no', en: 'Write at least two sentences.', ar: '{اكتب|اكتبي} جملتين على الأقل.' });
   const capsBad = sentences.filter(s => /^[a-z]/.test(s));
   const iBad = /(^|\s)i(\s|'|$)/.test(raw);
   if (!capsBad.length && !iBad) { form += 10; fb.push({ c: 'ok', en: 'Capital letters: good.', ar: 'الحروف الكبيرة: ممتاز.' }); }
-  else { fb.push({ c: 'no', en: iBad ? 'Write "I" as a capital letter, always.' : 'Start each sentence with a capital letter.', ar: iBad ? 'حرف I دايم كبير.' : 'ابدأ كل جملة بحرف كبير.' }); mistakes.push(iBad ? 'capital-i' : 'capitals'); }
-  if (/[.!?]$/.test(raw)) form += 10; else { fb.push({ c: 'no', en: 'End with a full stop (.) or (!).', ar: 'اختم بنقطة (.) أو (!).' }); mistakes.push('punctuation'); }
+  else { fb.push({ c: 'no', en: iBad ? 'Write "I" as a capital letter, always.' : 'Start each sentence with a capital letter.', ar: iBad ? 'حرف I دايم كبير.' : '{ابدأ|ابدئي} كل جملة بحرف كبير.' }); mistakes.push(iBad ? 'capital-i' : 'capitals'); }
+  if (/[.!?]$/.test(raw)) form += 10; else { fb.push({ c: 'no', en: 'End with a full stop (.) or (!).', ar: '{اختم|اختمي} بنقطة (.) أو (!).' }); mistakes.push('punctuation'); }
   // length
-  len = Math.min(10, Math.round(words.length / 10 * 10)); if (words.length < 8) fb.push({ c: 'tip', en: 'A bit short. Try 10+ words.', ar: 'قصيرة شوي، جرّب ١٠ كلمات أو أكثر.' });
+  len = Math.min(10, Math.round(words.length / 10 * 10)); if (words.length < 8) fb.push({ c: 'tip', en: 'A bit short. Try 10+ words.', ar: 'قصيرة شوي، {جرّب|جرّبي} ١٠ كلمات أو أكثر.' });
   // grammar
   const seen = new Set();
   GRAMMAR.forEach(g => { if (g.en && g.re.test(raw) && !seen.has(g.en)) { seen.add(g.en); acc -= 8; fb.push({ c: 'no', en: g.en, ar: g.ar }); mistakes.push('grammar:' + g.en.slice(0, 18)); } });
   // spelling
   const unknown = [...new Set(words.map(w => w.toLowerCase()).filter(w => w.length > 2 && !DICT.has(w)))];
   const typos = unknown.map(w => ({ w, s: suggest(w) })).filter(x => x.s);
-  typos.slice(0, 4).forEach(x => { acc -= 4; fb.push({ c: 'no', en: `Spelling: "${x.w}" → "${x.s}"?`, ar: `تهجئة: هل تقصد "${x.s}"؟` }); mistakes.push('spell:' + x.s); });
+  typos.slice(0, 4).forEach(x => { acc -= 4; fb.push({ c: 'no', en: `Spelling: "${x.w}" → "${x.s}"?`, ar: `تهجئة: هل {تقصد|تقصدين} "${x.s}"؟` }); mistakes.push('spell:' + x.s); });
   acc = Math.max(0, acc);
   const score = Math.max(0, Math.min(100, content + form + len + acc));
   return { score, fb, mistakes, words: words.length };

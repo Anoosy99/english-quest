@@ -16,7 +16,7 @@ const Mission = {
       d.textContent = (i + 1) + '. ' + t(s); box.appendChild(d);
     });
   },
-  ar(txt) { return Game.state.arHelp ? `<div class="ar-help">${txt}</div>` : ''; },
+  ar(txt) { return Game.state.arHelp ? `<div class="ar-help">${ga(txt)}</div>` : ''; },
   next() { this.m.step++; Game.save(); this.render(); },
   render() { this.steps(); this[STEPS[this.m.step]](); this.body.scrollTop = 0; },
 
@@ -28,7 +28,7 @@ const Mission = {
       <span class="tag t-listen">LISTEN</span>
       <div class="m-title">A voice message from Anas</div>
       <p class="m-text">Listen to Anas. Put his order on the tray.</p>
-      ${this.ar('أنس أرسل رسالة صوتية. اسمعها وحط طلبه في الصينية: كم وايش.')}
+      ${this.ar('أنس أرسل رسالة صوتية. {اسمعها وحط|اسمعيها وحطي} طلبه في الصينية: كم وايش.')}
       <div class="row"><button class="btn primary" id="l-play">▶ Play message</button><button class="btn" id="l-slow">▶ Slow</button><span id="l-count" class="note"></span></div>
       <div class="items" id="l-items"></div>
       <div class="row"><button class="btn primary" id="l-check">Check tray</button><span id="l-res"></span></div>
@@ -79,7 +79,7 @@ const Mission = {
       <span class="tag t-read">READ</span>
       <div class="m-title">The menu board</div>
       <p class="m-text">Read the menu. Answer with numbers.</p>
-      ${this.ar('اقرأ المنيو زين، وانتبه للعرض الخاص. جاوب بالأرقام.')}
+      ${this.ar('{اقرأ|اقرئي} المنيو زين، {وانتبه|وانتبهي} للعرض الخاص. {جاوب|جاوبي} بالأرقام.')}
       <div class="board"><h3>ABU SAAD CAFÉ</h3>${lines}
         <div class="special">★ TODAY ONLY: all juices are half price! ★</div>
         <div class="hours">Open every day: 7 am – 11 pm</div></div>
@@ -113,7 +113,7 @@ const Mission = {
       <div class="m-title">Order from Abu Saad</div>
       <div class="bubble"><div class="from">ABU SAAD</div>Welcome, welcome! What would you like?</div>
       <p class="m-text">Press the mic and say your order out loud.</p>
-      ${this.ar('اضغط المايك وقول الطلب بصوتك. ما يهم اللهجة، المهم يفهمك.')}
+      ${this.ar('{اضغط|اضغطي} المايك {وقول|وقولي} الطلب بصوتك. ما يهم اللهجة، المهم يفهمك.')}
       <div class="model" id="s-model">${model}</div>
       <div class="row"><button class="btn mic" id="s-mic" aria-label="Speak"><span class="mic-ico"></span></button>
         <div><div class="transcript" id="s-tr"></div><div id="s-res"></div></div></div>
@@ -172,7 +172,7 @@ const Mission = {
       <div class="m-title">Reply to Anas</div>
       <div class="bubble"><div class="from">ANAS</div>Thanks!! I'm almost there. Where are you sitting? And what did you get for me?</div>
       <p class="m-text">Write a reply. Answer both questions.</p>
-      ${this.ar('اكتب ردّ: وين جالس؟ وايش طلبت له؟ جملتين على الأقل.')}
+      ${this.ar('{اكتب|اكتبي} ردّ: وين {جالس|جالسة}؟ وايش {طلبت|طلبتي} له؟ جملتين على الأقل.')}
       <div class="chips-help">${['I am sitting', 'near the window', 'next to the door', 'outside', 'I ordered', 'for you', 'See you soon!'].map(c => `<button class="chip" data-c="${c}">${c}</button>`).join('')}</div>
       <textarea id="w-text" placeholder="Hi Anas! ..." spellcheck="false" dir="ltr">${this.m.draft || ''}</textarea>
       <div class="row"><button class="btn primary" id="w-check">Check my message</button><span id="w-res"></span></div>
@@ -188,7 +188,7 @@ const Mission = {
     document.getElementById('w-check').onclick = () => {
       if (ta.value.trim().length < 3) { SFX.bad(); return; }
       const r = checkWriting(ta.value, o), tries = this.m.tries.write = (this.m.tries.write || 0) + 1;
-      document.getElementById('w-fb').innerHTML = r.fb.map(f => `<li class="${f.c}">${f.c === 'ok' ? '✓' : f.c === 'tip' ? '•' : '✗'} ${f.en}${Game.state.arHelp && f.c !== 'ok' ? `<br><span dir="rtl" style="font-family:var(--font-ar);color:#5a4a6e">${f.ar}</span>` : ''}</li>`).join('');
+      document.getElementById('w-fb').innerHTML = r.fb.map(f => `<li class="${f.c}">${f.c === 'ok' ? '✓' : f.c === 'tip' ? '•' : '✗'} ${f.en}${Game.state.arHelp && f.c !== 'ok' ? `<br><span dir="rtl" style="font-family:var(--font-ar);color:#5a4a6e">${ga(f.ar)}</span>` : ''}</li>`).join('');
       r.mistakes.forEach(x => Game.mistake('write:' + x));
       this.m.scores.write = Math.max(this.m.scores.write || 0, r.score);
       document.getElementById('w-res').innerHTML = `<b class="${r.score >= 70 ? 'ok' : 'no'}">Writing: ${r.score}</b>`;
@@ -224,7 +224,7 @@ const Mission = {
       <p class="m-text">+${gainXP} XP &nbsp; +${gainDates} dates</p>
       ${this.ar('خلصت المهمة! درجاتك في المهارات الأربع تنحفظ في ملفك. الإكس بي للعبة، والدرجات لمستواك الحقيقي في الإنجليزي.')}
       <div class="row"><button class="btn primary" id="d-ok">Back to the village</button><button class="btn" id="d-again">Play again (new order)</button></div>`;
-    document.getElementById('d-ok').onclick = () => { this.close(); Game.dialog([{ who: 'Anas', en: 'Thank you! Now show the guard at the east gate how good your English is.', ar: 'شكراً! الحين روح ورّ الحارس عند البوابة الشرقية مستواك.' }]); S.questStep = Math.max(S.questStep, 3); Game.updateHUD(); };
+    document.getElementById('d-ok').onclick = () => { this.close(); Game.dialog([{ who: 'Anas', en: 'Thank you! Now show the guard at the east gate how good your English is.', ar: 'شكراً! الحين {روح ورّ|روحي ورّي} الحارس عند البوابة الشرقية مستواك.' }]); S.questStep = Math.max(S.questStep, 3); Game.updateHUD(); };
     document.getElementById('d-again').onclick = () => { S.m1 = null; this.open(); };
   },
 };

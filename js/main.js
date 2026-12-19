@@ -14,7 +14,7 @@ const ACH = [
 const Game = {
   state: null, pause: true, keys: {}, player: null, cam: { x: 0, y: 0 }, scale: 3, vw: 320, vh: 180, mode: 'title', lastStep: 0, walked: 0,
   fresh() {
-    return { v: 1, name: 'Player', look: { skin: 1, outfit: OUTFITS[0], head: 'shemagh', headColor: HEADC[0] }, x: 13 * T + 8, y: 15 * T + 12, dir: 0,
+    return { v: 1, name: 'Player', gender: 'm', look: { skin: 1, outfit: OUTFITS[0], head: 'shemagh', headColor: HEADC[0], gender: 'm' }, x: 13 * T + 8, y: 15 * T + 12, dir: 0,
       car: { x: 15 * T + 2, y: 15 * T + 2, dir: 0, col: CAR_COLORS[0] }, inCar: false,
       xp: 0, dates: 0, skills: { listen: 0, read: 0, speak: 0, write: 0 }, questStep: 0, missions: {}, m1: null, ach: {}, signsRead: {},
       mistakes: {}, vocab: {}, history: [], arHelp: true, created: Date.now() };
@@ -56,7 +56,7 @@ const Game = {
   nextLine() {
     const L = this.dq.shift();
     if (!L) { $('dialog').hidden = true; Voice.stop(); this.pause = !!(document.querySelector('#mission:not([hidden]),#dash:not([hidden])')); const cb = this.dcb; this.dcb = null; cb && cb(); return; }
-    this.cur = L; $('dlg-who').textContent = L.who; $('dlg-ar').textContent = (!this.state || this.state.arHelp) ? (L.ar || '') : '';
+    this.cur = L; $('dlg-who').textContent = L.who; $('dlg-ar').textContent = (!this.state || this.state.arHelp) ? ga(L.ar || '') : '';
     if (L.voice) Voice.say(L.en.replace(/^New message from \w+: /, ''), { kind: L.voice, rate: 0.92, pitch: L.voice === 'm' ? 0.85 : 1.05 });
     const en = $('dlg-en'); en.textContent = ''; let i = 0; clearInterval(this.typing);
     this.typing = setInterval(() => { en.textContent = L.en.slice(0, ++i); if (i % 2) SFX.blip(); if (i >= L.en.length) { clearInterval(this.typing); this.typing = null; } }, 22);
@@ -94,7 +94,7 @@ const Game = {
     const p = this.player, c = this.state.car;
     p.inCar = true; p.x = c.x; p.y = c.y; p.dir = c.dir; p.sp = 0;
     SFX.engineStart(); SFX.open(); this.achieve('driver', true);
-    if (!this.state.droveOnce) { this.state.droveOnce = true; this.toast(LANG === 'ar' ? 'تسوق! اضغط Space عشان تنزل' : 'You\'re driving! Space to get out'); }
+    if (!this.state.droveOnce) { this.state.droveOnce = true; this.toast(LANG === 'ar' ? ga('{تسوق|تسوقين}! {اضغط|اضغطي} Space عشان {تنزل|تنزلين}') : 'You\'re driving! Space to get out'); }
     this.updateHUD();
   },
   exitCar() {
@@ -118,30 +118,30 @@ const Game = {
     const S = this.state, q = S.questStep;
     if (n.id === 'anas') {
       if (q === 0) return this.dialog([
-        { who: 'Anas', en: `Hey ${S.name}! Welcome to the village.`, ar: `هلا ${S.name}! أهلاً فيك في القرية.` },
+        { who: 'Anas', en: `Hey ${S.name}! Welcome to the village.`, ar: `هلا ${S.name}! أهلاً {فيك|فيكِ} في القرية.` },
         { who: 'Anas', en: 'People here speak English. It\'s the key to everything!', ar: 'الناس هنا يتكلمون إنجليزي. هو المفتاح لكل شي!' },
-        { who: 'Anas', en: 'Can you do me a favour? Go to the café and order for me.', ar: 'تقدر تسوي لي خدمة؟ روح المقهى واطلب لي.' },
+        { who: 'Anas', en: 'Can you do me a favour? Go to the café and order for me.', ar: '{تقدر تسوي|تقدرين تسوين} لي خدمة؟ {روح|روحي} المقهى {واطلب|واطلبي} لي.' },
         { who: 'Anas', en: 'I will send you a voice message with my order. The café is east. Go!', ar: 'بأرسل لك رسالة صوتية فيها طلبي. المقهى جهة الشرق. يلا!' },
       ], () => { S.questStep = 1; this.save(); this.updateHUD(); SFX.ok(); });
-      if (q === 1) return this.dialog([{ who: 'Anas', en: 'The café is east, on the main road. Talk to Abu Saad!', ar: 'المقهى شرق، على الطريق الرئيسي. كلّم أبو سعد!' }]);
-      return this.dialog([{ who: 'Anas', en: 'You were amazing at the café. Want to practise again? Abu Saad is always there.', ar: 'كنت رهيب في المقهى. تبي تتدرب مرة ثانية؟ أبو سعد دايم موجود.' }]);
+      if (q === 1) return this.dialog([{ who: 'Anas', en: 'The café is east, on the main road. Talk to Abu Saad!', ar: 'المقهى شرق، على الطريق الرئيسي. {كلّم|كلّمي} أبو سعد!' }]);
+      return this.dialog([{ who: 'Anas', en: 'You were amazing at the café. Want to practise again? Abu Saad is always there.', ar: '{كنت رهيب|كنتِ رهيبة} في المقهى. {تبي تتدرب|تبين تتدربين} مرة ثانية؟ أبو سعد دايم موجود.' }]);
     }
     if (n.id === 'abusaad') {
-      if (q === 0) return this.dialog([{ who: 'Abu Saad', en: 'Hello, young one! The café is busy. Come back later.', ar: 'هلا يا ولدي! المقهى زحمة، تعال بعدين.' }, { who: 'Abu Saad', en: 'Maybe your friend Anas needs you?', ar: 'يمكن صديقك أنس يحتاجك؟' }]);
-      return this.dialog([{ who: 'Abu Saad', en: 'Welcome to my café! Ready to order in English?', ar: 'أهلاً في مقهاي! جاهز تطلب بالإنجليزي؟' }], () => Mission.open());
+      if (q === 0) return this.dialog([{ who: 'Abu Saad', en: 'Hello, young one! The café is busy. Come back later.', ar: 'هلا يا {ولدي|بنتي}! المقهى زحمة، {تعال|تعالي} بعدين.' }, { who: 'Abu Saad', en: 'Maybe your friend Anas needs you?', ar: 'يمكن صديقك أنس يحتاجك؟' }]);
+      return this.dialog([{ who: 'Abu Saad', en: 'Welcome to my café! Ready to order in English?', ar: 'أهلاً في مقهاي! {جاهز تطلب|جاهزة تطلبين} بالإنجليزي؟' }], () => Mission.open());
     }
     if (n.id === 'guard') {
       const sk = S.skills, ready = ['listen', 'read', 'speak', 'write'].every(k => (sk[k] || 0) >= 60);
-      if (ready) { this.achieve('gatekeeper', true); return this.dialog([{ who: 'Guard Majed', en: 'All four skills are strong. You are ready for the Town!', ar: 'مهاراتك الأربع قوية. أنت جاهز للمدينة!' }, { who: 'Guard Majed', en: 'The road is still being built. Come back in the next update.', ar: 'الطريق للحين ينبنى. ارجع في التحديث الجاي.' }]); }
+      if (ready) { this.achieve('gatekeeper', true); return this.dialog([{ who: 'Guard Majed', en: 'All four skills are strong. You are ready for the Town!', ar: 'مهاراتك الأربع قوية. {أنت جاهز|أنتِ جاهزة} للمدينة!' }, { who: 'Guard Majed', en: 'The road is still being built. Come back in the next update.', ar: 'الطريق للحين ينبنى. {ارجع|ارجعي} في التحديث الجاي.' }]); }
       const weak = ['listen', 'read', 'speak', 'write'].filter(k => (sk[k] || 0) < 60).map(k => t(k)).join(', ');
-      return this.dialog([{ who: 'Guard Majed', en: 'Stop! The Town is for people with strong English.', ar: 'وقف! المدينة للناس اللي إنجليزيهم قوي.' }, { who: 'Guard Majed', en: 'XP is not enough. I need to see all four skills at 60 or more.', ar: 'الخبرة ما تكفي. لازم أشوف المهارات الأربع ٦٠ أو أكثر.' }, { who: 'Guard Majed', en: `Still weak: ${weak}.`, ar: `للحين ضعيف في: ${weak}.` }]);
+      return this.dialog([{ who: 'Guard Majed', en: 'Stop! The Town is for people with strong English.', ar: '{وقف|وقفي}! المدينة للناس اللي إنجليزيهم قوي.' }, { who: 'Guard Majed', en: 'XP is not enough. I need to see all four skills at 60 or more.', ar: 'الخبرة ما تكفي. لازم أشوف المهارات الأربع ٦٠ أو أكثر.' }, { who: 'Guard Majed', en: `Still weak: ${weak}.`, ar: `{للحين ضعيف|للحين ضعيفة} في: ${weak}.` }]);
     }
     if (n.id === 'saleh') {
       const due = Object.entries(S.vocab).filter(([, v]) => v.next < Date.now()).map(([w]) => w);
       return this.dialog([{ who: 'Grandpa Saleh', en: 'When I was young, I learned English from old radio shows.', ar: 'لما كنت صغير، تعلمت الإنجليزي من برامج الراديو القديمة.' },
-        { who: 'Grandpa Saleh', en: due.length ? `Do you remember these words? ${due.slice(0, 4).join(', ')}.` : 'Every word you learn opens a new door. Keep going!', ar: due.length ? 'تتذكر هالكلمات؟ راجعها.' : 'كل كلمة تتعلمها تفتح لك باب جديد. كمّل!' }], () => { if (due.length) this.learn(due.slice(0, 4)); });
+        { who: 'Grandpa Saleh', en: due.length ? `Do you remember these words? ${due.slice(0, 4).join(', ')}.` : 'Every word you learn opens a new door. Keep going!', ar: due.length ? '{تتذكر|تتذكرين} هالكلمات؟ {راجعها|راجعيها}.' : 'كل كلمة {تتعلمها|تتعلمينها} تفتح لك باب جديد. {كمّل|كمّلي}!' }], () => { if (due.length) this.learn(due.slice(0, 4)); });
     }
-    if (n.id === 'umkhalid') return this.dialog([{ who: 'Um Khalid', en: 'Fresh dates! Spices! Oranges! Everything is cheap today.', ar: 'تمر طازج! بهارات! برتقال! كل شي رخيص اليوم.' }, { who: 'Um Khalid', en: 'The souq opens in the next update, habibi. Come back soon!', ar: 'السوق يفتح في التحديث الجاي يا حبيبي. ارجع قريب!' }]);
+    if (n.id === 'umkhalid') return this.dialog([{ who: 'Um Khalid', en: 'Fresh dates! Spices! Oranges! Everything is cheap today.', ar: 'تمر طازج! بهارات! برتقال! كل شي رخيص اليوم.' }, { who: 'Um Khalid', en: 'The souq opens in the next update, habibi. Come back soon!', ar: 'السوق يفتح في التحديث الجاي يا {حبيبي|حبيبتي}. {ارجع|ارجعي} قريب!' }]);
   },
 
   // ---------- dashboard ----------
@@ -203,8 +203,15 @@ const Game = {
         b.dataset.v = val; el.appendChild(b);
       });
     };
-    const sync = () => { ['sw-skin', 'sw-outfit', 'sw-head', 'sw-headc'].forEach((id, j) => { const key = ['skin', 'outfit', 'head', 'headColor'][j]; $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', String(draft.look[key]) === b.dataset.v)); }); };
-    sw('sw-skin', SKINS, 'skin', true); sw('sw-outfit', OUTFITS, 'outfit', true); sw('sw-head', HEADS, 'head', false); sw('sw-headc', HEADC, 'headColor', true); sync();
+    const sync = () => { $('sw-gender').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === draft.gender)); ['sw-skin', 'sw-outfit', 'sw-head', 'sw-headc'].forEach((id, j) => { const key = ['skin', 'outfit', 'head', 'headColor'][j]; $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', String(draft.look[key]) === b.dataset.v)); }); };
+    const headsFor = g => g === 'f' ? ['hijab', 'hair'] : ['shemagh', 'ghutra', 'cap', 'hair'];
+    const gbox = $('sw-gender'); gbox.innerHTML = '';
+    ['m', 'f'].forEach(g => { const b = document.createElement('button'); b.className = 'chip'; b.dataset.v = g; b.textContent = t(g === 'm' ? 'male' : 'female');
+      b.onclick = () => { if (draft.gender === g) return; draft.gender = g; draft.look.gender = g; SFX.blip();
+        Object.assign(draft.look, g === 'f' ? { head: 'hijab', headColor: HEADC[2], outfit: OUTFITS[3] } : { head: 'shemagh', headColor: HEADC[0], outfit: OUTFITS[0] });
+        sw('sw-head', headsFor(g), 'head', false); applyLang(); sync(); };
+      gbox.appendChild(b); });
+    sw('sw-skin', SKINS, 'skin', true); sw('sw-outfit', OUTFITS, 'outfit', true); sw('sw-head', headsFor(draft.gender), 'head', false); sw('sw-headc', HEADC, 'headColor', true); sync();
     const carBox_ = $('sw-car'); carBox_.innerHTML = '';
     CAR_COLORS.forEach(col => { const b = document.createElement('button'); b.className = 'sw' + (draft.car.col === col ? ' on' : ''); b.style.background = col;
       b.onclick = () => { draft.car.col = col; SFX.horn(); carBox_.querySelectorAll('.sw').forEach(x => x.classList.toggle('on', x === b)); }; carBox_.appendChild(b); });
@@ -221,7 +228,7 @@ const Game = {
     SFX.init(); SFX.music(); if (this.player.inCar) SFX.engineStart(); this.updateHUD(); this.save();
     if (state.questStep === 0 && !state.introSeen) {
       state.introSeen = true;
-      this.dialog([{ who: 'Welcome', en: `Welcome, ${state.name}! Walk with the arrow keys. Press Space to talk.`, ar: 'امشِ بالأسهم، واضغط Space عشان تتكلم مع الناس.' }, { who: 'Welcome', en: 'Your uncle parked the car by your house. Stand next to it and press Space to drive.', ar: 'عمك وقّف السيارة جنب البيت. وقف جنبها واضغط Space عشان تسوق.' }, { who: 'Welcome', en: 'Look for the yellow ! — someone needs your help.', ar: 'دوّر على علامة ! الصفراء — فيه أحد يحتاجك.' }]);
+      this.dialog([{ who: 'Welcome', en: `Welcome, ${state.name}! Walk with the arrow keys. Press Space to talk.`, ar: '{امشِ|امشي} بالأسهم، {واضغط|واضغطي} Space عشان {تتكلم|تتكلمين} مع الناس.' }, { who: 'Welcome', en: 'Your uncle parked the car by your house. Stand next to it and press Space to drive.', ar: 'عمك وقّف السيارة جنب البيت. {وقف|وقفي} جنبها {واضغط|واضغطي} Space عشان {تسوق|تسوقين}.' }, { who: 'Welcome', en: 'Look for the yellow ! — someone needs your help.', ar: '{دوّر|دوّري} على علامة ! الصفراء — فيه أحد يحتاجك.' }]);
     }
   },
 

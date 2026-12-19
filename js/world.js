@@ -35,7 +35,7 @@ const World = {
       { id: 'abusaad', name: 'Abu Saad', x: 31 * T + 8, y: 15 * T + 2, dir: 0, look: { skin: 2, outfit: '#f4f1ea', head: 'shemagh', headColor: '#d23a3a' } },
       { id: 'guard', name: 'Guard Majed', x: 44 * T + 6, y: 15 * T + 10, dir: 2, look: { skin: 2, outfit: '#5b6b3a', head: 'cap', headColor: '#3d4a26' } },
       { id: 'saleh', name: 'Grandpa Saleh', x: 32 * T + 10, y: 23 * T + 8, dir: 2, look: { skin: 1, outfit: '#c9b48a', head: 'ghutra', headColor: '#f4f1ea' } },
-      { id: 'umkhalid', name: 'Um Khalid', x: 11 * T + 8, y: 23 * T + 4, dir: 0, look: { skin: 3, outfit: '#2f2f38', head: 'hijab', headColor: '#2f2f38' } },
+      { id: 'umkhalid', name: 'Um Khalid', x: 11 * T + 8, y: 23 * T + 4, dir: 0, look: { skin: 3, outfit: '#2f2f38', head: 'hijab', headColor: '#2f2f38', gender: 'f' } },
     ];
     // solids
     for (let i = 0; i < MW * MH; i++) if (g[i] === 2) { s[i] = 1; this.water.push(i); }

@@ -3,11 +3,11 @@ const Intro = {
   active: false, dist: 0, speed: 1, arrive: false, stopAt: 0, fade: 0, dust: [], cb: null,
   lines: [
     { who: 'Radio', voice: 'f', en: 'Good evening, drivers! It is very hot today: 42 degrees. Drive safe and drink water!', ar: '(الراديو) مساء الخير! الجو حار مرة اليوم: ٤٢ درجة. سوقوا بحذر واشربوا موية!' },
-    { who: 'Uncle Fahad', voice: 'm', en: 'We are almost there! You will love the village.', ar: 'قربنا نوصل! بتحب القرية.' },
+    { who: 'Uncle Fahad', voice: 'm', en: 'We are almost there! You will love the village.', ar: 'قربنا نوصل! القرية بتعجبك.' },
     { who: 'Uncle Fahad', voice: 'm', en: 'People there speak English. Everyone. The shop, the café, even the guard!', ar: 'الناس هناك يتكلمون إنجليزي. الكل: الدكان، المقهى، حتى الحارس!' },
-    { who: 'Uncle Fahad', voice: 'm', en: 'Don\'t worry. Talk to people, and you will learn fast.', ar: 'لا تشيل هم. كلّم الناس وبتتعلم بسرعة.' },
-    { who: 'Phone', voice: 'm', en: 'New message from Anas: "Hi! Are you here yet? Come and find me!"', ar: 'رسالة جديدة من أنس: "هلا! وصلت؟ تعال دوّرني!"' },
-    { who: 'Uncle Fahad', voice: 'm', en: 'Look! There it is. Welcome to the village!', ar: 'شوف! هذي هي. أهلاً بك في القرية!' },
+    { who: 'Uncle Fahad', voice: 'm', en: 'Don\'t worry. Talk to people, and you will learn fast.', ar: 'ما فيه داعي للقلق. اللي يكلّم الناس يتعلّم بسرعة.' },
+    { who: 'Phone', voice: 'm', en: 'New message from Anas: "Hi! Are you here yet? Come and find me!"', ar: 'رسالة جديدة من أنس: "هلا! وصلتوا؟ تعالوا دوّروني!"' },
+    { who: 'Uncle Fahad', voice: 'm', en: 'Look! There it is. Welcome to the village!', ar: 'هذي هي القرية! أهلاً وسهلاً!' },
   ],
   start(cb) {
     this.cb = cb; this.active = true; this.dist = 0; this.speed = 1; this.arrive = false; this.fade = 0; this.dust = []; this.done = false;

@@ -17,12 +17,13 @@ function drawChar(c, x, y, L, dir, frame) {
   const ox = Math.round(x - 6), oy = Math.round(y - 17);
   const P = (px, py, w, h, col) => { c.fillStyle = col; c.fillRect(ox + px, oy + py, w, h); };
   const skin = SKINS[L.skin] || SKINS[0], out = L.outfit || OUTFITS[0], outD = shade(out, -0.22);
-  const hc = L.headColor || HEADC[0], ink = '#1b1430', feet = '#4a3224';
+  const hc = L.headColor || HEADC[0], ink = '#1b1430', feet = '#4a3224', fem = L.gender === 'f';
   // shadow
   c.fillStyle = 'rgba(20,10,30,.25)'; c.fillRect(ox + 2, oy + 16, 8, 2); c.fillRect(ox + 1, oy + 16.5, 10, 1);
   // legs
   const l1 = frame === 1 ? -1 : 0, l2 = frame === 2 ? -1 : 0;
-  if (dir < 2) { P(3, 13 + l1, 2, 3, outD); P(7, 13 + l2, 2, 3, outD); P(3, 15 + l1, 2, 1, feet); P(7, 15 + l2, 2, 1, feet); }
+  if (fem) { if (dir < 2) { P(3, 15 + l1, 2, 1, feet); P(7, 15 + l2, 2, 1, feet); } else { P(4, 15 + l1, 2, 1, feet); P(6, 15 + l2, 2, 1, feet); } }
+  else if (dir < 2) { P(3, 13 + l1, 2, 3, outD); P(7, 13 + l2, 2, 3, outD); P(3, 15 + l1, 2, 1, feet); P(7, 15 + l2, 2, 1, feet); }
   else { P(4, 13 + l1, 2, 3, outD); P(6, 13 + l2, 2, 3, outD); P(4, 15 + l1, 2, 1, feet); P(6, 15 + l2, 2, 1, feet); }
   // body
   if (dir < 2) {
@@ -35,6 +36,11 @@ function drawChar(c, x, y, L, dir, frame) {
     const sw = frame === 1 ? -1 : frame === 2 ? 1 : 0;
     const ax = dir === 2 ? 5 + sw : 6 - sw;
     P(ax, 8, 1, 3, outD); P(ax, 11, 1, 1, skin);
+  }
+  if (fem) { // long abaya / dress down to the feet
+    const sw = frame === 1 ? -1 : frame === 2 ? 1 : 0;
+    if (dir < 2) { P(2, 12, 8, 2, out); P(1, 13, 10, 2, out); P(1 + sw, 14, 10, 1, outD); }
+    else { P(3, 12, 6, 2, out); P(2, 13, 8, 2, out); P(2 + sw, 14, 8, 1, outD); }
   }
   // head
   P(2, 1, 8, 6, skin); P(2, 6, 8, 1, shade(skin, -0.15));
